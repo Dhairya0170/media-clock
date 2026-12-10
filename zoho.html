@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zoho implementation, customisation, data migration and integration for Australian businesses. One connected system for sales, finance and service.">
+  <title>Zoho Implementation &amp; Customisation Australia | Media Clock</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== GLOBAL ===== */
+    :root{
+      --navy:#192b33;
+      --navy-2:#122128;
+      --navy-3:#223a45;
+      --orange:#f15a26;
+      --orange-2:#ff7445;
+      --white:#fff;
+      --mist:#f3f6f7;
+      --ink:#15262e;
+      --muted:#63747c;
+      --para-dark:#b8c4c9;
+      --line:rgba(21,38,46,.13);
+      --line-dark:rgba(255,255,255,.13);
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px;overflow-x:hidden}
+    body{margin:0;font:16px/1.7 "DM Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip;background:var(--white)}
+    button,input,textarea,select{font:inherit}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3,h4,h5,h6{font-family:"Manrope",sans-serif;font-weight:700;letter-spacing:-.04em;margin:0}
+    .shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+    .section{padding:110px 0}
+    .accent{color:var(--orange)}
+    .scroll-progress{position:fixed;inset:0 auto auto 0;width:0;height:3px;background:var(--orange);z-index:100;pointer-events:none}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    .reveal.show{opacity:1;transform:none}
+    .delay-1{transition-delay:.1s}
+    .delay-2{transition-delay:.2s}
+    .delay-3{transition-delay:.3s}
+    :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;line-height:1.3}
+    .eyebrow::before{content:"";flex:0 0 28px;width:28px;height:2px;background:var(--orange)}
+    .section-heading{text-align:center;font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:12px;background:var(--orange);color:var(--white);font-size:16px;font-weight:800;line-height:1.2;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
+    .button:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(241,90,38,.35);background:var(--orange-2)}
+    .button--ghost{background:transparent;border-color:rgba(255,255,255,.24)}
+    .button--ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.42)}
+
+    /* ===== NAV ===== */
+    .site-nav{position:fixed;top:0;left:0;right:0;width:100%;padding:12px max(20px,calc((100% - 1180px)/2));border:0;border-bottom:1px solid var(--line-dark);border-radius:0;background:rgba(25,43,51,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);z-index:50}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .nav-logo{display:flex;align-items:center;flex:0 0 auto}
+    .nav-logo img{height:40px;width:auto}
+    .nav-links{display:flex;align-items:center;justify-content:center;gap:30px;margin-left:auto}
+    .nav-links a{color:var(--white);font-size:15px;font-weight:600;transition:color .25s var(--ease)}
+    .nav-links a:hover,.nav-links a.active{color:var(--orange)}
+    .nav-cta{margin-left:10px}
+    .menu-toggle{display:none;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:transparent;color:var(--white);font-weight:700;cursor:pointer}
+    .mobile-panel{display:none}
+
+    /* ===== HERO ===== */
+    .hero{position:relative;display:flex;flex-direction:column;min-height:92vh;padding-top:130px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);color:var(--white);isolation:isolate;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 12%,rgba(241,90,38,.18),transparent 34%);z-index:-3;pointer-events:none}
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:heroZoom 18s ease-in-out alternate infinite}
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,33,40,.92) 0%,rgba(18,33,40,.72) 55%,rgba(18,33,40,.45) 100%);z-index:-1;pointer-events:none}
+    .hero-placeholder{position:absolute;right:20px;bottom:16px;color:rgba(255,255,255,.45);font-size:11px;line-height:1.4;z-index:2}
+    .hero-content{display:flex;align-items:center;flex:1;padding-bottom:72px}
+    .hero-copy{position:relative;z-index:2;width:100%;max-width:900px}
+    .hero .eyebrow{color:var(--white);margin-bottom:24px}
+    .hero-title{font-size:clamp(46px,6.2vw,84px);line-height:.98}
+    .title-mask{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+    .title-line{display:block;transform:translateY(110%);animation:titleRise .9s var(--ease) forwards}
+    .title-mask:nth-child(2) .title-line{animation-delay:.1s}
+    .hero-lead{max-width:560px;margin:28px 0 0;color:#bdc9ce;font-size:19px;line-height:1.65}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+    .hero-products{margin-top:32px}
+    .hero-products-label{margin:0 0 12px;color:#9fb0b7;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+    .product-pills{display:flex;flex-wrap:wrap;gap:10px}
+    .product-pill{padding:7px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#d9e1e4;font-size:13px;font-weight:600;line-height:1.4;transition:border-color .25s var(--ease),color .25s var(--ease)}
+    .product-pill:hover{border-color:rgba(241,90,38,.6);color:#fff}
+    .hero-enter{opacity:0;transform:translateY(18px);animation:heroFadeUp .8s var(--ease) forwards}
+    .hero .eyebrow{animation-delay:.35s}
+    .hero-lead{animation-delay:.45s}
+    .hero-actions{animation-delay:.55s}
+    .hero-products-label{animation-delay:.65s}
+    .product-pills{animation-delay:.75s}
+    @keyframes titleRise{to{transform:translateY(0)}}
+    @keyframes heroFadeUp{to{opacity:1;transform:translateY(0)}}
+    @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+
+
+    /* ===== OVERVIEW ===== */
+    .overview{padding:112px 0;background:var(--white)}
+    .overview-grid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(430px,1.04fr);gap:clamp(58px,6.5vw,88px);align-items:center}
+    .overview-copy{min-width:0}
+    .overview .eyebrow{margin-bottom:22px;color:var(--ink)}
+    .overview-title{max-width:650px;font-size:clamp(46px,4.9vw,68px);line-height:1.02}
+    .overview-lead{max-width:570px;margin:28px 0 0;color:var(--muted);font-size:19px;line-height:1.65}
+    .overview-points{margin-top:38px;border-top:1px solid var(--line)}
+    .overview-point{display:grid;grid-template-columns:40px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .overview-number{color:var(--orange);font-size:14px;font-weight:700;line-height:1.6}
+    .overview-point p{max-width:540px;margin:0;color:var(--ink);font-size:19px;font-weight:500;line-height:1.52}
+    .overview-media{position:relative;width:100%;aspect-ratio:1.32/1;overflow:hidden;border-radius:20px;background:var(--mist)}
+    .overview-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:var(--muted);font-size:12px;text-align:center}
+    .overview-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .7s var(--ease)}
+    @media (hover:hover) and (pointer:fine){.overview-media:hover img{transform:scale(1.025)}}
+
+
+    /* ===== WHY ZOHO ===== */
+    .why-zoho{padding:120px 0;background:#14242b;color:var(--white)}
+    .why-zoho-grid{display:grid;grid-template-columns:45% 55%;align-items:start}
+    .why-zoho-intro{position:sticky;top:128px;align-self:start;padding:18px clamp(48px,5vw,72px) 18px 0}
+    .why-zoho .eyebrow{margin-bottom:26px;color:#c5d0d5}
+    .why-zoho-title{max-width:570px;font-size:clamp(46px,4.7vw,68px);line-height:1.04;letter-spacing:-.04em}
+    .why-zoho-title span{display:block}
+    .why-zoho-copy{max-width:500px;margin:26px 0 0;color:#94a3b8;font-size:18px;line-height:1.65}
+    .why-zoho-list{padding-left:clamp(42px,5vw,72px);border-left:1px solid rgba(255,255,255,.1)}
+    .why-zoho-item{display:grid;grid-template-columns:42px minmax(0,1fr);gap:24px;padding:38px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+    .why-zoho-item:first-child{padding-top:0}.why-zoho-item:last-child{padding-bottom:0;border-bottom:0}
+    .why-zoho-index{padding-top:4px;color:#f05a22;font-size:14px;font-weight:600;line-height:1.5}
+    .why-zoho-item h3{color:#fff;font-size:clamp(23px,2.1vw,30px);line-height:1.2;letter-spacing:-.035em}
+    .why-zoho-item p{max-width:600px;margin:12px 0 0;color:#94a3b8;font-size:17px;line-height:1.65}
+    .why-zoho-tag{display:inline-flex;align-items:center;margin-top:16px;padding:7px 14px;border:1px solid rgba(255,255,255,.15);border-radius:999px;color:#94a3b8;background:transparent;font-size:12px;font-weight:600;line-height:1.3;transition:border-color .3s var(--ease),color .3s var(--ease),background-color .3s var(--ease)}
+    .why-zoho-item:hover .why-zoho-tag,.why-zoho-item:focus-within .why-zoho-tag{border-color:rgba(240,90,34,.7);color:#f05a22;background:rgba(240,90,34,.1)}
+
+
+    /* ===== WHAT WE DO ===== */
+      .what-we-do{padding:112px 0 124px;background:var(--white);overflow:hidden}.what-we-do-head{text-align:center;width:min(920px,100%);margin:0 auto 62px}.what-we-do .eyebrow{justify-content:center;margin-bottom:20px}.what-we-do-title{font-size:clamp(48px,5.5vw,74px);line-height:1.02}.what-we-do-lead{max-width:680px;margin:22px auto 0;color:var(--muted);font-size:18px;line-height:1.65}.services-roadmap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);gap:clamp(54px,7vw,88px);align-items:center}.services-list{padding-left:34px;border-left:2px solid var(--navy)}.service-item{position:relative;min-height:66px;padding:15px 0;overflow:hidden;cursor:pointer;transition:min-height .5s var(--ease)}.service-item:before{content:"";position:absolute;left:-37px;top:17px;width:6px;height:0;background:var(--orange);transition:height .5s var(--ease)}.service-item.active{min-height:168px}.service-item.active:before{height:132px}.service-item-title{display:flex;align-items:center;gap:14px;min-height:38px}.service-item-no{flex:0 0 26px;color:#7a878d;font-size:15px;font-weight:600}.service-item h3{font-size:clamp(23px,2.2vw,30px);line-height:1.15;font-weight:600}.service-item.active h3{font-weight:800}.service-item-copy{height:0;opacity:0;overflow:hidden;transform:translateY(8px);transition:height .5s var(--ease),opacity .3s,transform .45s var(--ease)}.service-item.active .service-item-copy{height:102px;opacity:1;transform:none}.service-item-copy p{max-width:510px;margin:14px 0 0;padding-left:40px;color:var(--muted);font-size:17px;line-height:1.55}.services-visual{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:22px 22px 22px 44%;background:var(--navy)}.service-visual-panel{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.025);background:linear-gradient(145deg,var(--navy),var(--navy-3));color:#fff;transition:opacity .45s,transform .65s var(--ease),visibility 0s linear .45s}.service-visual-panel.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}.service-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:12px;color:#91a5ad;z-index:0}.service-visual-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transform:scale(1.04);transition:transform .65s var(--ease)}.service-visual-panel.active img{transform:scale(1);transition:transform .9s var(--ease)}@media (hover:hover) and (pointer:fine){.services-visual:hover .service-visual-panel.active img{transform:scale(1.02)}}
+      /* ===== ZOHO ECOSYSTEM ===== */
+    .zoho-ecosystem{padding:118px 0 124px;background:#14242b;color:var(--white)}
+    .ecosystem-head{display:grid;grid-template-columns:1fr .95fr;gap:72px;align-items:center;margin-bottom:58px}
+    .zoho-ecosystem .eyebrow{margin-bottom:24px;color:#c5d0d5}
+    .ecosystem-title{font-size:clamp(48px,5vw,70px);line-height:1.02}
+    .ecosystem-title span{display:block}
+    .ecosystem-intro{max-width:520px;margin:0;color:#9eb0b7;font-size:18px;line-height:1.65}
+    .ecosystem-grid{display:grid;grid-template-columns:minmax(320px,.76fr) minmax(0,1.34fr);gap:30px;align-items:stretch}
+    .zoho-one-card{position:relative;padding:28px 24px 24px;border:1px solid rgba(146,174,184,.32);border-radius:16px;background:rgba(255,255,255,.025);overflow:hidden}
+    .zoho-one-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--orange)}
+    .suite-pill{display:inline-flex;padding:5px 12px;border:1px solid rgba(241,90,38,.55);border-radius:999px;color:#f28b65;background:rgba(241,90,38,.1);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .zoho-one-card h3{margin-top:20px;font-size:34px;line-height:1.08}
+    .zoho-one-card p{margin:12px 0 0;color:#9eb0b7;font-size:16px;line-height:1.55}
+    .ecosystem-media{position:relative;aspect-ratio:1.42/1;margin-top:24px;overflow:hidden;border-radius:14px;background:#20343d}
+    .ecosystem-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:#91a5ad;font-size:12px;text-align:center}
+    .ecosystem-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .65s var(--ease)}
+    .zoho-one-card:hover .ecosystem-media img{transform:scale(1.025)}
+    .ecosystem-apps{display:grid;gap:14px}
+    .ecosystem-app{display:grid;grid-template-columns:48px minmax(150px,.72fr) minmax(220px,1.28fr);gap:18px;align-items:center;min-height:84px;padding:14px 22px;border:1px solid rgba(146,174,184,.28);border-radius:14px;background:rgba(255,255,255,.018);transition:border-color .3s var(--ease),background .3s var(--ease),transform .3s var(--ease)}
+    .ecosystem-app:hover{border-color:rgba(241,90,38,.5);background:rgba(241,90,38,.045);transform:translateX(4px)}
+    .ecosystem-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:9px;background:#213943;color:var(--orange);font-family:"Manrope",sans-serif;font-size:13px;font-weight:800}
+    .ecosystem-app h3{font-size:23px;line-height:1.2;letter-spacing:-.03em}
+    .ecosystem-app p{margin:0;color:#9eb0b7;font-size:15px;line-height:1.5}
+
+
+    /* ===== OUR PROCESS ===== */
+    .zoho-process{padding:118px 0 126px;background:var(--white);color:var(--ink);overflow:hidden}
+    .zoho-process-head{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:end}
+    .zoho-process .eyebrow{margin-bottom:24px;color:var(--ink)}
+    .zoho-process-title{font-size:clamp(48px,5vw,70px);line-height:1.02}
+    .zoho-process-title span{display:block}
+    .zoho-process-intro{max-width:470px;margin:0 0 8px auto;color:var(--muted);font-size:17px;line-height:1.65}
+    .process-route{position:relative;margin-top:74px;padding-top:30px}
+    .process-track{position:absolute;top:0;left:8px;right:8px;height:4px;border-radius:999px;background:#e4e9ec}
+    .process-track-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:var(--orange);box-shadow:0 0 16px rgba(241,90,38,.3);transition:none}
+    .process-track-start{position:absolute;left:0;top:50%;width:18px;height:18px;border-radius:50%;background:var(--orange);transform:translate(-50%,-50%)}
+    .process-stages{display:grid;grid-template-columns:repeat(6,1fr)}
+    .process-stage{position:relative;min-width:0;padding:52px 25px 0;border-right:1px solid var(--line);opacity:.42;transition:opacity .45s var(--ease)}
+    .process-stage:first-child{padding-left:0}.process-stage:last-child{padding-right:0;border-right:0}
+    .process-stage::before{content:"";position:absolute;top:-37px;left:50%;width:17px;height:17px;border:2px solid #c8d3d8;border-radius:50%;background:#fff;transform:translateX(-50%);transition:border-color .4s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease)}
+    .process-stage.active{opacity:1}.process-stage.active::before{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 7px rgba(241,90,38,.13),0 0 18px rgba(241,90,38,.28)}
+    .process-stage-number{color:var(--orange);font-size:14px;font-weight:700}.process-stage h3{margin-top:12px;font-size:clamp(19px,1.65vw,25px);line-height:1.18}.process-stage p{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+
+
+    /* ===== BUSINESS OUTCOMES ===== */
+    .business-outcomes{padding:118px 0 124px;background:#14242b;color:var(--white)}
+    .business-outcomes .eyebrow{margin-bottom:24px;color:#aab8be}
+    .outcomes-title{font-size:clamp(48px,5vw,70px);line-height:1.02}
+    .outcomes-title span{display:block}
+    .outcomes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+    .outcome-card{position:relative;padding:20px 20px 30px;border:1px solid rgba(146,174,184,.28);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden;transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)}
+    .outcome-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--orange)}
+    .outcome-card:hover{transform:translateY(-6px);border-color:rgba(241,90,38,.5);background:rgba(255,255,255,.035)}
+    .outcome-media{position:relative;aspect-ratio:1.32/1;overflow:hidden;border-radius:11px;background:#20343d}
+    .outcome-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#91a5ad;font-size:12px;text-align:center}
+    .outcome-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .65s var(--ease)}
+    .outcome-card:hover img{transform:scale(1.035)}
+    .outcome-number{display:block;margin-top:20px;color:var(--orange);font-size:14px;font-weight:700}
+    .outcome-card h3{max-width:330px;margin-top:8px;font-size:clamp(23px,2.1vw,30px);line-height:1.18;letter-spacing:-.035em}
+    .outcome-shift{display:flex;align-items:center;gap:12px;margin:17px 0 0;color:#9eb0b7;font-size:14px;line-height:1.45}
+    .outcome-arrow{color:#71868f}
+
+
+    /* ===== HONEST COMPARISON ===== */
+    .honest-comparison{padding:118px 0 124px;background:var(--white);color:var(--ink)}
+    .comparison-head{display:grid;grid-template-columns:1fr .95fr;gap:72px;align-items:center}
+    .honest-comparison .eyebrow{margin-bottom:24px}
+    .comparison-title{font-size:clamp(48px,5vw,70px);line-height:1.02}
+    .comparison-title span{display:block}
+    .comparison-intro{max-width:520px;margin:0;color:var(--muted);font-size:18px;line-height:1.65}
+    .comparison-layout{display:grid;grid-template-columns:minmax(310px,.72fr) minmax(0,1.48fr);gap:52px;margin-top:72px;align-items:stretch}
+    .zoho-fit-card{position:relative;padding:32px 30px;border:1px solid var(--line);border-radius:14px;background:#fbfcfc;overflow:hidden}
+    .zoho-fit-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--orange)}
+    .fit-label,.alternatives-label{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .zoho-fit-card h3{margin-top:10px;font-size:32px;line-height:1.1}
+    .fit-divider{height:1px;margin:24px 0 20px;background:var(--line)}
+    .fit-list{display:grid;gap:17px;margin:0;padding:0;list-style:none}
+    .fit-list li{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.5}
+    .fit-check{display:grid;place-items:center;flex:0 0 19px;width:19px;height:19px;margin-top:2px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;font-weight:800}
+    .alternatives-label{color:var(--muted)}
+    .alternative-list{margin-top:18px;border-top:1px solid var(--line)}
+    .alternative-row{display:grid;grid-template-columns:38px minmax(150px,.72fr) minmax(220px,1.25fr) auto;gap:18px;align-items:center;min-height:82px;border-bottom:1px solid var(--line)}
+    .alternative-number{color:var(--orange);font-size:14px;font-weight:700}.alternative-row h3{font-size:23px;line-height:1.2}.alternative-row p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+    .alternative-link{display:inline-flex;align-items:center;gap:10px;color:var(--orange);font-size:15px;font-weight:700;white-space:nowrap;transition:gap .25s var(--ease)}
+    .alternative-link:hover{gap:15px}
+
+
+    /* ===== FAQ ===== */
+    .zoho-faq{padding:118px 0 124px;background:#14242b;color:var(--white)}
+    .faq-grid{display:grid;grid-template-columns:45% 55%;align-items:start}
+    .faq-intro{position:sticky;top:128px;padding:154px clamp(48px,5vw,72px) 20px 0}
+    .zoho-faq .eyebrow{margin-bottom:26px;color:#c5d0d5}
+    .faq-title{font-size:clamp(48px,4.8vw,68px);line-height:1.04}
+    .faq-title span{display:block}
+    .faq-copy{max-width:500px;margin:26px 0 0;color:#94a3b8;font-size:17px;line-height:1.65}
+    .faq-list{border-left:1px solid rgba(255,255,255,.1)}
+    .faq-item{position:relative;border-bottom:1px solid rgba(255,255,255,.12);transition:background-color .45s var(--ease)}
+    .faq-item:first-child{border-top:1px solid rgba(255,255,255,.12)}
+    .faq-item.active{background:rgba(255,255,255,.025)}
+    .faq-item::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--orange);transform:scaleY(0);transform-origin:top;transition:transform .55s var(--ease)}
+    .faq-item.active::before{transform:scaleY(1)}
+    .faq-question{display:grid;grid-template-columns:34px minmax(0,1fr) 42px;gap:18px;align-items:start;width:100%;padding:28px 30px 26px 34px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+    .faq-number{padding-top:4px;color:var(--orange);font-size:14px;font-weight:700}
+    .faq-question h3{font-size:clamp(22px,2vw,29px);line-height:1.2;letter-spacing:-.035em}
+    .faq-toggle{position:relative;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:#9eb0b7;transition:transform .45s var(--ease),background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease)}
+    .faq-toggle::before,.faq-toggle::after{content:"";position:absolute;width:12px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .45s var(--ease)}
+    .faq-toggle::after{transform:rotate(90deg)}
+    .faq-item.active .faq-toggle{color:#fff;border-color:var(--orange);background:var(--orange);transform:rotate(180deg)}
+    .faq-item.active .faq-toggle::after{transform:rotate(0)}
+    .faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--ease),opacity .4s ease}
+    .faq-item.active .faq-answer{grid-template-rows:1fr;opacity:1}
+    .faq-answer-inner{overflow:hidden}
+    .faq-answer p{max-width:560px;margin:0;padding:0 76px 28px 86px;color:#9eb0b7;font-size:16px;line-height:1.65}
+
+
+    /* ===== CONTACT ===== */
+    .zoho-contact{padding:118px 0 124px;background:var(--white);color:var(--ink)}
+    .contact-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(64px,8vw,104px);align-items:center}
+    .zoho-contact .eyebrow{margin-bottom:24px}
+    .contact-title{font-size:clamp(48px,4.9vw,68px);line-height:1.04}
+    .contact-title span{display:block}
+    .contact-copy{max-width:560px;margin:26px 0 0;color:var(--muted);font-size:19px;line-height:1.65}
+    .contact-benefits{display:grid;gap:22px;margin-top:42px;padding-top:34px;border-top:1px solid var(--line)}
+    .contact-benefit{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start}
+    .contact-benefit span{color:var(--orange);font-size:14px;font-weight:700;line-height:1.7}
+    .contact-benefit p{margin:0;color:var(--ink);font-family:"Manrope",sans-serif;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.025em}
+    .contact-form-wrap{position:relative;padding:34px 32px 32px;border:1px solid var(--line);border-radius:16px;background:#fbfcfc;overflow:hidden}
+    .contact-form-wrap::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--orange)}
+    .zoho-form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+    .form-field{display:grid;gap:8px}.form-field--full{grid-column:1/-1}
+    .form-field label{font-size:15px;font-weight:700;line-height:1.35}
+    .form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid #d5dde1;border-radius:9px;background:#fff;color:var(--ink);font-size:16px;outline:0;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .form-field input,.form-field select{height:48px;padding:0 14px}.form-field textarea{min-height:110px;padding:13px 14px;resize:vertical;line-height:1.5}
+    .form-field input::placeholder,.form-field textarea::placeholder{color:#7b8990}
+    .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(241,90,38,.12)}
+    .contact-submit{grid-column:1/-1;width:100%;min-height:52px;margin-top:2px;border:0;border-radius:9px;background:var(--orange);color:#fff;font-size:17px;font-weight:800;cursor:pointer;transition:transform .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+    .contact-submit:hover{transform:translateY(-2px);background:var(--orange-2);box-shadow:0 12px 26px rgba(241,90,38,.25)}
+
+
+    /* ===== FOOTER ===== */
+    .site-footer{padding:72px 0 24px;background:#102128;color:#fff}
+    .footer-grid{display:grid;grid-template-columns:1.35fr .8fr 1fr;gap:clamp(54px,8vw,110px)}
+    .footer-logo{display:inline-flex;align-items:center;margin-bottom:32px}
+    .footer-logo img{width:auto;height:42px}
+    .footer-brand p{max-width:390px;margin:0;color:#91acb7;font-size:16px;line-height:1.7}
+    .footer-contact{display:grid;gap:4px;margin-top:20px}
+    .footer-contact a{width:max-content;color:#fff;font-size:16px;font-weight:600;transition:color .25s var(--ease)}
+    .footer-contact a:hover{color:var(--orange)}
+    .footer-heading{margin:0 0 15px;color:#fff;font-family:"Manrope",sans-serif;font-size:16px;font-weight:700;letter-spacing:-.02em}
+    .footer-links{display:grid;gap:7px}
+    .footer-links a{width:max-content;color:#91acb7;font-size:14px;line-height:1.45;transition:color .25s var(--ease),transform .25s var(--ease)}
+    .footer-links a:hover{color:#fff;transform:translateX(3px)}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:66px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);color:#7896a2;font-size:13px}
+    .footer-bottom p{margin:0}
+
+    @media (max-width:980px){
+      .nav-links,.nav-cta{display:none}
+      .menu-toggle{display:inline-flex;margin-left:auto}
+      .mobile-panel{position:absolute;top:calc(100% + 10px);left:0;right:0;display:grid;gap:4px;padding:12px;border:1px solid var(--line-dark);border-radius:16px;background:rgba(25,43,51,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
+      .mobile-panel.open{opacity:1;visibility:visible;transform:none}
+      .mobile-panel a{padding:11px 12px;border-radius:10px;color:var(--white);font-size:15px;font-weight:600}
+      .mobile-panel a:hover,.mobile-panel a.active{color:var(--orange);background:rgba(255,255,255,.05)}
+      .mobile-panel .button{margin-top:6px}
+      .hero{padding-top:118px}
+      .overview-grid{grid-template-columns:1fr;gap:46px}
+      .overview-media{max-width:760px}
+      .why-zoho{padding:100px 0}
+      .why-zoho-grid{grid-template-columns:1fr}
+      .why-zoho-intro{position:static;padding:0 0 58px}
+      .why-zoho-list{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+      .why-zoho-item:first-child{padding-top:38px}
+      .what-we-do{padding:100px 0}.services-roadmap{grid-template-columns:1fr;gap:48px}.services-visual{max-width:680px;margin:auto}
+      .zoho-ecosystem{padding:100px 0}.ecosystem-head{grid-template-columns:1fr;gap:24px}.ecosystem-grid{grid-template-columns:1fr}.zoho-one-card{max-width:680px}
+      .zoho-process{padding:100px 0}.zoho-process-head{grid-template-columns:1fr;gap:26px}.zoho-process-intro{margin:0;max-width:620px}.process-route{margin-top:62px;overflow-x:auto;padding-bottom:14px}.process-track,.process-stages{min-width:900px}
+      .business-outcomes{padding:100px 0}.outcomes-grid{grid-template-columns:repeat(2,1fr)}.outcome-card:last-child{grid-column:1/-1;max-width:calc(50% - 12px)}
+      .honest-comparison{padding:100px 0}.comparison-head{grid-template-columns:1fr;gap:24px}.comparison-layout{grid-template-columns:1fr;gap:38px;margin-top:54px}.zoho-fit-card{max-width:620px}
+      .zoho-faq{padding:100px 0}.faq-grid{grid-template-columns:1fr}.faq-intro{position:static;padding:0 0 54px}.faq-list{border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+      .zoho-contact{padding:100px 0}.contact-grid{grid-template-columns:1fr;gap:52px}.contact-copy{max-width:650px}
+      .site-footer{padding-top:64px}.footer-grid{grid-template-columns:1.2fr .8fr;gap:52px}.footer-services{grid-column:1/-1}
+    }
+    @media (max-width:760px){
+      .section{padding:84px 0}
+      .overview{padding:88px 0}
+      .why-zoho{padding:84px 0}
+      .why-zoho-intro{padding-bottom:46px}
+      .why-zoho-title{font-size:clamp(40px,10.5vw,54px)}
+      .why-zoho-copy{font-size:17px}
+      .why-zoho-item{grid-template-columns:34px minmax(0,1fr);gap:14px;padding:30px 0}
+      .why-zoho-item:first-child{padding-top:30px}
+      .why-zoho-item p{font-size:16px}
+      .what-we-do{padding:84px 0}.what-we-do-head{margin-bottom:44px}.services-list{padding-left:24px}.service-item:before{left:-27px}.service-item-copy p{padding-left:0;font-size:16px}.service-item.active{min-height:178px}.service-item.active .service-item-copy{height:116px}.services-visual{border-radius:18px 18px 18px 38%}
+      .zoho-ecosystem{padding:84px 0}.ecosystem-head{margin-bottom:42px}.ecosystem-title{font-size:clamp(40px,10.5vw,54px)}.ecosystem-intro{font-size:17px}.ecosystem-app{grid-template-columns:44px 1fr;padding:18px}.ecosystem-app p{grid-column:2}.zoho-one-card h3{font-size:30px}
+      .zoho-process{padding:84px 0}.zoho-process-title{font-size:clamp(40px,10.5vw,54px)}.process-route{margin-top:52px}
+      .business-outcomes{padding:84px 0}.outcomes-title{font-size:clamp(40px,10.5vw,54px)}.outcomes-grid{grid-template-columns:1fr;gap:20px;margin-top:44px}.outcome-card:last-child{grid-column:auto;max-width:none}
+      .honest-comparison{padding:84px 0}.comparison-title{font-size:clamp(40px,10.5vw,54px)}.comparison-intro{font-size:17px}.comparison-layout{margin-top:44px}.alternative-row{grid-template-columns:32px 1fr;gap:10px;padding:20px 0}.alternative-row p,.alternative-link{grid-column:2}.alternative-link{margin-top:4px}
+      .zoho-faq{padding:84px 0}.faq-intro{padding-bottom:42px}.faq-title{font-size:clamp(40px,10.5vw,54px)}.faq-question{grid-template-columns:28px minmax(0,1fr) 36px;gap:12px;padding:24px 12px}.faq-question h3{font-size:21px}.faq-answer p{padding:0 48px 24px 40px;font-size:15px}
+      .zoho-contact{padding:84px 0}.contact-title{font-size:clamp(40px,10.5vw,54px)}.contact-copy{font-size:17px}.contact-benefit p{font-size:18px}.contact-form-wrap{padding:28px 20px 22px}.zoho-form{grid-template-columns:1fr}.form-field--full,.contact-submit{grid-column:1}
+      .site-footer{padding:58px 0 22px}.footer-grid{grid-template-columns:1fr;gap:42px}.footer-services{grid-column:auto}.footer-logo{margin-bottom:24px}.footer-bottom{align-items:flex-start;flex-direction:column;margin-top:48px}
+      .hero{padding-bottom:54px}
+      .hero::after{background:rgba(18,33,40,.82)}
+      .hero-bg{animation:none}
+      .hero-content{padding-bottom:0}
+      .hero-actions{align-items:stretch;flex-direction:column}
+      .hero-actions .button{width:100%}
+      .product-pills{gap:9px}
+      .product-pill{flex:1 1 calc(33.333% - 9px);text-align:center;white-space:nowrap}
+    }
+    @media (max-width:680px){}
+
+    @media (max-width:650px){
+      .hero-lead{font-size:18px}
+      .product-pill{flex-basis:calc(50% - 9px)}
+      .overview-title{font-size:clamp(40px,10.5vw,54px)}
+      .overview-lead{font-size:18px}.overview-point p{font-size:18px}
+      .overview-point{grid-template-columns:34px 1fr;gap:14px;padding:21px 0}
+    }
+    @media (max-width:390px){
+      .shell{width:min(100% - 28px,1180px)}
+      .site-nav{width:100%;padding:10px 14px}
+      .nav-logo img{height:36px}
+      .hero-title{font-size:46px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+      .title-line{transform:none}
+      .hero-enter{opacity:1;transform:none}
+      .hero-bg{transform:none}
+        .service-visual-panel,.service-visual-panel img{transition:none!important;transform:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html" aria-label="Media Clock home">
+        <img src="zoho/logo.png" alt="Media Clock" height="40">
+      </a>
+      <div class="nav-links">
+        <a href="index.html#about">About</a>
+        <a class="active" href="index.html#services" aria-current="page">Services</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#process">Process</a>
+      </div>
+      <a class="button nav-cta" href="#contact">Start a project</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+    <div class="mobile-panel" id="mobile-menu">
+      <a href="index.html#about">About</a>
+      <a class="active" href="index.html#services" aria-current="page">Services</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#process">Process</a>
+      <a class="button" href="#contact">Start a project</a>
+    </div>
+  </nav>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-bg" src="zoho/hero.png" alt="" aria-hidden="true" onload="this.nextElementSibling.hidden=true" onerror="this.remove()">
+      <div class="hero-placeholder">Background placeholder: zoho/hero.png</div>
+      <div class="shell hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow hero-enter">Zoho implementation &amp; customisation</div>
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-mask"><span class="title-line">Zoho built to connect</span></span>
+            <span class="title-mask"><span class="title-line">your entire <span class="accent">operation.</span></span></span>
+          </h1>
+          <p class="hero-lead hero-enter">We configure Zoho CRM, Zoho One, Books, and Creator around your real workflows—so sales, finance, and ops run as one.</p>
+          <div class="hero-actions hero-enter">
+            <a class="button" href="#contact">Book a Zoho scoping call ↗</a>
+            <a class="button button--ghost" href="#what-we-do">Explore Zoho services</a>
+          </div>
+          <div class="hero-products">
+            <p class="hero-products-label hero-enter">Zoho apps we work with</p>
+            <div class="product-pills hero-enter">
+              <span class="product-pill">Zoho CRM</span>
+              <span class="product-pill">Zoho Books</span>
+              <span class="product-pill">Zoho Creator</span>
+              <span class="product-pill">Zoho Desk</span>
+              <span class="product-pill">Zoho Campaigns</span>
+              <span class="product-pill">Zoho One</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="overview" id="overview" aria-labelledby="overview-title">
+      <div class="shell overview-grid">
+        <div class="overview-copy">
+          <div class="eyebrow reveal">Overview</div>
+          <h2 class="overview-title reveal delay-1" id="overview-title">Zoho configured around <span class="accent">how your business runs.</span></h2>
+          <p class="overview-lead reveal delay-2">We configure and connect Zoho into one practical system, replacing scattered tools and repetitive admin with clearer workflows.</p>
+          <div class="overview-points reveal delay-3">
+            <div class="overview-point">
+              <span class="overview-number">01</span>
+              <p>Move from spreadsheets or legacy CRMs into a structured sales process.</p>
+            </div>
+            <div class="overview-point">
+              <span class="overview-number">02</span>
+              <p>Connect CRM, Books and Desk so information flows between teams.</p>
+            </div>
+            <div class="overview-point">
+              <span class="overview-number">03</span>
+              <p>Automate follow-ups, invoicing and reporting without extra admin.</p>
+            </div>
+          </div>
+        </div>
+        <div class="overview-media reveal delay-2">
+          <div class="overview-placeholder">Image placeholder: zoho/overview.png</div>
+          <img src="zoho/overview.png" alt="Team reviewing a connected Zoho business system in a modern office" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">
+        </div>
+      </div>
+    </section>
+    <section class="why-zoho" id="why-zoho" aria-labelledby="why-zoho-title">
+      <div class="shell why-zoho-grid">
+        <div class="why-zoho-intro">
+          <div class="eyebrow reveal">Why Zoho</div>
+          <h2 class="why-zoho-title reveal delay-1" id="why-zoho-title"><span>One ecosystem built</span><span class="accent">to grow with you.</span></h2>
+          <p class="why-zoho-copy reveal delay-2">Zoho gives growing businesses the breadth of an enterprise suite without the complexity, lock-in, or bloated licence fees.</p>
+        </div>
+        <div class="why-zoho-list">
+          <article class="why-zoho-item reveal"><span class="why-zoho-index">01</span><div><h3>Connected apps</h3><p>Run sales, finance, support, and operations on one unified data model—so every team works from the same source of truth.</p><span class="why-zoho-tag">CRM · Books · Desk · Inventory</span></div></article>
+          <article class="why-zoho-item reveal delay-1"><span class="why-zoho-index">02</span><div><h3>Flexible to customise</h3><p>Adapt modules, approvals, portals, and Deluge automations around your exact workflows instead of forcing rigid templates.</p><span class="why-zoho-tag">Custom Modules · Workflows · Deluge</span></div></article>
+          <article class="why-zoho-item reveal delay-2"><span class="why-zoho-index">03</span><div><h3>Scales with the business</h3><p>Start with the core apps you need today and activate new tools, regions, and permissions seamlessly as headcount grows.</p><span class="why-zoho-tag">Modular · Multi-Team · Enterprise Ready</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="what-we-do" id="what-we-do"><div class="shell"><div class="what-we-do-head"><div class="eyebrow reveal">What we do</div><h2 class="what-we-do-title reveal delay-1">Practical Zoho services, <span class="accent">delivered end to end.</span></h2><p class="what-we-do-lead reveal delay-2">From initial setup to support, we shape Zoho around your workflows and connect the systems your team relies on.</p></div><div class="services-roadmap"><div class="services-list" role="tablist"><article class="service-item active reveal" data-service="0" role="tab" tabindex="0" aria-selected="true"><div class="service-item-title"><span class="service-item-no">01</span><h3>Implementation and setup</h3></div><div class="service-item-copy"><p>Configure the right Zoho apps, users, permissions and core settings for a clean launch.</p></div></article><article class="service-item reveal" data-service="1" role="tab" tabindex="-1" aria-selected="false"><div class="service-item-title"><span class="service-item-no">02</span><h3>Customisation and workflows</h3></div><div class="service-item-copy"><p>Adapt fields, modules, approvals and automations around the way your team works.</p></div></article><article class="service-item reveal" data-service="2" role="tab" tabindex="-1" aria-selected="false"><div class="service-item-title"><span class="service-item-no">03</span><h3>Data migration</h3></div><div class="service-item-copy"><p>Clean, map and move customer, finance and operational data into Zoho securely.</p></div></article><article class="service-item reveal" data-service="3" role="tab" tabindex="-1" aria-selected="false"><div class="service-item-title"><span class="service-item-no">04</span><h3>Integrations and API</h3></div><div class="service-item-copy"><p>Connect Zoho with websites, accounting platforms and the tools already in your stack.</p></div></article><article class="service-item reveal" data-service="4" role="tab" tabindex="-1" aria-selected="false"><div class="service-item-title"><span class="service-item-no">05</span><h3>Custom apps with Zoho Creator</h3></div><div class="service-item-copy"><p>Build tailored portals and internal tools when standard modules are not enough.</p></div></article><article class="service-item reveal" data-service="5" role="tab" tabindex="-1" aria-selected="false"><div class="service-item-title"><span class="service-item-no">06</span><h3>Training and support</h3></div><div class="service-item-copy"><p>Give your team practical training, documentation and ongoing help after launch.</p></div></article></div><div class="services-visual reveal delay-2"><div class="service-visual-panel active"><div class="service-placeholder">Image placeholder: zoho/service-1.png</div><img src="zoho/service-1.png" alt="Consultant configuring Zoho apps and user permissions with a client" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><div class="service-visual-panel"><div class="service-placeholder">Image placeholder: zoho/service-2.png</div><img src="zoho/service-2.png" alt="Team mapping approval workflows on a whiteboard" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><div class="service-visual-panel"><div class="service-placeholder">Image placeholder: zoho/service-3.png</div><img src="zoho/service-3.png" alt="Specialist checking data mapping between a spreadsheet and Zoho CRM" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><div class="service-visual-panel"><div class="service-placeholder">Image placeholder: zoho/service-4.png</div><img src="zoho/service-4.png" alt="Developer connecting Zoho to accounting and website systems" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><div class="service-visual-panel"><div class="service-placeholder">Image placeholder: zoho/service-5.png</div><img src="zoho/service-5.png" alt="Designer building a custom portal app on a tablet" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><div class="service-visual-panel"><div class="service-placeholder">Image placeholder: zoho/service-6.png</div><img src="zoho/service-6.png" alt="Trainer guiding a small team through Zoho on laptops" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div></div></div></div></section>
+    <section class="zoho-ecosystem" id="zoho-ecosystem" aria-labelledby="ecosystem-title"><div class="shell"><div class="ecosystem-head"><div><div class="eyebrow reveal">Zoho ecosystem</div><h2 class="ecosystem-title reveal delay-1" id="ecosystem-title"><span>Zoho apps</span><span class="accent">we work with.</span></h2></div><p class="ecosystem-intro reveal delay-2">Deep implementation expertise across the core Zoho suite.</p></div><div class="ecosystem-grid"><article class="zoho-one-card reveal"><span class="suite-pill">Unified suite</span><h3>Zoho One</h3><p>The all-in-one operating system connecting 45+ apps under a single login.</p><div class="ecosystem-media"><div class="ecosystem-placeholder">Image placeholder: zoho/zoho-one.png</div><img src="zoho/zoho-one.png" alt="Team reviewing connected Zoho applications" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div></article><div class="ecosystem-apps"><article class="ecosystem-app reveal"><span class="ecosystem-icon" aria-hidden="true">CRM</span><h3>Zoho CRM</h3><p>Pipeline management, lead scoring, and automated sales workflows.</p></article><article class="ecosystem-app reveal delay-1"><span class="ecosystem-icon" aria-hidden="true">BKS</span><h3>Zoho Books</h3><p>Automated invoicing, tax compliance, and real-time cashflow tracking.</p></article><article class="ecosystem-app reveal delay-1"><span class="ecosystem-icon" aria-hidden="true">CRT</span><h3>Zoho Creator</h3><p>Custom low-code portals, field apps, and internal business tools.</p></article><article class="ecosystem-app reveal delay-2"><span class="ecosystem-icon" aria-hidden="true">DSK</span><h3>Zoho Desk</h3><p>Omnichannel customer support ticketing with SLA automation.</p></article><article class="ecosystem-app reveal delay-2"><span class="ecosystem-icon" aria-hidden="true">CMP</span><h3>Zoho Campaigns</h3><p>Targeted email journeys, audience segmentation, and ROI tracking.</p></article></div></div></div></section>
+    <section class="zoho-process" id="process" aria-labelledby="zoho-process-title"><div class="shell"><div class="zoho-process-head"><div><div class="eyebrow reveal">Our process</div><h2 class="zoho-process-title reveal delay-1" id="zoho-process-title"><span>The road from</span><span class="accent">setup to scale.</span></h2></div><p class="zoho-process-intro reveal delay-2">Follow the orange route. Each Zoho milestone comes into focus as your rollout moves from left to right.</p></div><div class="process-route reveal delay-2"><div class="process-track" aria-hidden="true"><span class="process-track-fill"></span><span class="process-track-start"></span></div><div class="process-stages"><article class="process-stage" data-step="0"><span class="process-stage-number">01</span><h3>Discovery</h3><p>Audit workflows, teams, and Zoho scope.</p></article><article class="process-stage" data-step="1"><span class="process-stage-number">02</span><h3>Configure</h3><p>Set up CRM modules, rules, and Deluge flows.</p></article><article class="process-stage" data-step="2"><span class="process-stage-number">03</span><h3>Migrate</h3><p>Clean, deduplicate, and import legacy data.</p></article><article class="process-stage" data-step="3"><span class="process-stage-number">04</span><h3>Integrate</h3><p>Connect Books, Desk, and third-party APIs.</p></article><article class="process-stage" data-step="4"><span class="process-stage-number">05</span><h3>Train & launch</h3><p>Hands-on onboarding and a smooth go-live.</p></article><article class="process-stage" data-step="5"><span class="process-stage-number">06</span><h3>Support</h3><p>Ongoing tuning, reporting, and growth.</p></article></div></div></div></section>
+    <section class="business-outcomes" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="shell">
+        <div class="eyebrow reveal">Business outcomes</div>
+        <h2 class="outcomes-title reveal delay-1" id="outcomes-title"><span>What changes</span><span class="accent">with Zoho.</span></h2>
+        <div class="outcomes-grid">
+          <article class="outcome-card reveal">
+            <div class="outcome-media"><div class="outcome-placeholder">Image placeholder: zoho/outcome-1.png</div><img src="zoho/outcome-1.png" alt="Team reviewing leads and sales reporting in one system" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div>
+            <span class="outcome-number">01</span><h3>Leads in one place</h3><p class="outcome-shift"><span>Spreadsheets</span><span class="outcome-arrow">→</span><span>Unified CRM</span></p>
+          </article>
+          <article class="outcome-card reveal delay-1">
+            <div class="outcome-media"><div class="outcome-placeholder">Image placeholder: zoho/outcome-2.png</div><img src="zoho/outcome-2.png" alt="Professional working with automated invoicing software" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div>
+            <span class="outcome-number">02</span><h3>Automated invoicing</h3><p class="outcome-shift"><span>Manual billing</span><span class="outcome-arrow">→</span><span>Auto-triggered</span></p>
+          </article>
+          <article class="outcome-card reveal delay-2">
+            <div class="outcome-media"><div class="outcome-placeholder">Image placeholder: zoho/outcome-3.png</div><img src="zoho/outcome-3.png" alt="Support workspace routing customer tickets across connected screens" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div>
+            <span class="outcome-number">03</span><h3>Support tickets routed to the right person</h3><p class="outcome-shift"><span>Shared inbox</span><span class="outcome-arrow">→</span><span>Smart routing</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="honest-comparison" id="comparison" aria-labelledby="comparison-title">
+      <div class="shell">
+        <div class="comparison-head">
+          <div><div class="eyebrow reveal">Honest comparison</div><h2 class="comparison-title reveal delay-1" id="comparison-title"><span>Is Zoho</span><span class="accent">the right fit?</span></h2></div>
+          <p class="comparison-intro reveal delay-2">We build on all of them—so we will tell you plainly.</p>
+        </div>
+        <div class="comparison-layout">
+          <article class="zoho-fit-card reveal"><span class="fit-label">Best fit</span><h3>Choose Zoho</h3><div class="fit-divider"></div><ul class="fit-list"><li><span class="fit-check">✓</span><span>All-in-one connected suite</span></li><li><span class="fit-check">✓</span><span>Fast setup, lower licence cost</span></li><li><span class="fit-check">✓</span><span>Flexible workflows without bloat</span></li></ul></article>
+          <div class="alternatives reveal delay-1"><div class="alternatives-label">Or consider an alternative</div><div class="alternative-list">
+            <div class="alternative-row"><span class="alternative-number">01</span><h3>Salesforce</h3><p>Complex enterprise sales and governance.</p><a class="alternative-link" href="#contact">Explore Salesforce <span>→</span></a></div>
+            <div class="alternative-row"><span class="alternative-number">02</span><h3>Odoo</h3><p>Heavy inventory, manufacturing and full ERP.</p><a class="alternative-link" href="#contact">Explore Odoo <span>→</span></a></div>
+            <div class="alternative-row"><span class="alternative-number">03</span><h3>AppSheet</h3><p>Quick internal apps built around Google Sheets.</p><a class="alternative-link" href="#contact">Explore AppSheet <span>→</span></a></div>
+            <div class="alternative-row"><span class="alternative-number">04</span><h3>Custom Software</h3><p>Proprietary products and unique workflows.</p><a class="alternative-link" href="#contact">Explore Custom <span>→</span></a></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+    <section class="zoho-faq" id="faq" aria-labelledby="faq-title"><div class="shell faq-grid"><div class="faq-intro"><div class="eyebrow reveal">FAQ</div><h2 class="faq-title reveal delay-1" id="faq-title"><span>Common questions</span><span class="accent">about Zoho.</span></h2><p class="faq-copy reveal delay-2">Straight answers on timelines, data migration, licensing, and ongoing support.</p></div><div class="faq-list reveal delay-1"><article class="faq-item active"><button class="faq-question" type="button" aria-expanded="true"><span class="faq-number">01</span><h3>How long does a Zoho implementation take?</h3><span class="faq-toggle" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Most core Zoho CRM or Zoho One rollouts go live in 4 to 8 weeks, depending on data cleanup, custom workflows, and third-party integrations.</p></div></div></article><article class="faq-item "><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">02</span><h3>Can you migrate our data from spreadsheets or another CRM?</h3><span class="faq-toggle" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Yes. We clean, map, deduplicate, test, and migrate records from spreadsheets and existing CRM platforms while preserving the relationships your team relies on.</p></div></div></article><article class="faq-item "><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">03</span><h3>Do we need Zoho One, or can we start with Zoho CRM?</h3><span class="faq-toggle" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>You can start with Zoho CRM and add other apps as the business grows. Zoho One is useful when multiple teams need a broader connected suite from the beginning.</p></div></div></article><article class="faq-item "><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">04</span><h3>Can Zoho integrate with Xero, Shopify, or our existing tools?</h3><span class="faq-toggle" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Yes. We use native connectors, Zoho Flow, APIs, and custom middleware to connect Zoho with platforms such as Xero, Shopify, websites, and internal systems.</p></div></div></article><article class="faq-item "><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">05</span><h3>What happens after launch—do you offer ongoing support?</h3><span class="faq-toggle" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Yes. We provide team training, documentation, issue resolution, workflow improvements, reporting support, and ongoing optimisation after launch.</p></div></div></article></div></div></section>
+    <section class="zoho-contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div class="contact-intro">
+          <div class="eyebrow reveal">Get started</div>
+          <h2 class="contact-title reveal delay-1" id="contact-title"><span>Ready to get more</span><span class="accent">out of Zoho?</span></h2>
+          <p class="contact-copy reveal delay-2">Tell us what you are looking to build, fix, or connect. Our team will respond within one business day.</p>
+          <div class="contact-benefits reveal delay-3">
+            <div class="contact-benefit"><span>01</span><p>30-minute discovery call, no obligation</p></div>
+            <div class="contact-benefit"><span>02</span><p>Honest platform and scope recommendation</p></div>
+            <div class="contact-benefit"><span>03</span><p>Clear timeline and practical roadmap</p></div>
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal delay-1">
+          <form class="zoho-form" action="#" method="post">
+            <div class="form-field"><label for="zoho-name">Full name</label><input id="zoho-name" name="name" type="text" placeholder="Your name" autocomplete="name" required></div>
+            <div class="form-field"><label for="zoho-email">Work email</label><input id="zoho-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required></div>
+            <div class="form-field"><label for="zoho-company">Company</label><input id="zoho-company" name="company" type="text" placeholder="Company name" autocomplete="organization"></div>
+            <div class="form-field"><label for="zoho-service">What do you need help with?</label><select id="zoho-service" name="service" required><option value="" selected disabled>Select service...</option><option>Zoho implementation and setup</option><option>Customisation and workflows</option><option>Data migration</option><option>Integrations and API</option><option>Zoho Creator custom app</option><option>Training and support</option></select></div>
+            <div class="form-field form-field--full"><label for="zoho-details">Project details</label><textarea id="zoho-details" name="details" placeholder="Tell us about your processes, existing systems, or goals..."></textarea></div>
+            <button class="contact-submit" type="submit">Book a Zoho consultation&nbsp; →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- NEXT SECTION -->
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html" aria-label="Media Clock home"><img src="zoho/logo.png" alt="Media Clock" height="42"></a>
+          <p>Bespoke mobile apps, web platforms and digital marketing for Australian businesses. Established in 2017.</p>
+          <div class="footer-contact"><a href="tel:0390164442">03 9016 4442</a><a href="tel:0410576590">0410 576 590</a><a href="mailto:info@mediaclock.com.au">info@mediaclock.com.au</a></div>
+        </div>
+        <div><h2 class="footer-heading">Explore</h2><nav class="footer-links" aria-label="Footer navigation"><a href="index.html#about">About us</a><a href="index.html#work">Our work</a><a href="index.html#process">Our process</a><a href="index.html#services">Services</a><a href="#contact">Get in touch</a></nav></div>
+        <div class="footer-services"><h2 class="footer-heading">Services</h2><nav class="footer-links" aria-label="Footer services"><a href="index.html#services">Mobile app development</a><a href="index.html#services">CRM implementation &amp; integration</a><a href="custom-software-development_14.html">Custom software development</a><a href="index.html#services">AI automation</a><a href="index.html#services">Business automation</a><a href="index.html#services">Website design &amp; build</a><a href="index.html#services">SEO marketing</a><a href="index.html#services">Product &amp; UI/UX design</a></nav></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Media Clock. All rights reserved.</p><p>Designed with clarity. Built with purpose.</p></div>
+    </div>
+  </footer>
+  <script>
+    /* ===== NAV MENU ===== */
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.querySelector('.mobile-panel');
+    function closeMenu(){
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.setAttribute('aria-label','Open navigation menu');
+      menuToggle.textContent = 'Menu';
+    }
+    menuToggle.addEventListener('click',()=>{
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded',String(isOpen));
+      menuToggle.setAttribute('aria-label',isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+    });
+    mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape') closeMenu()});
+    /* ===== SCROLL PROGRESS ===== */
+    const progressBar = document.querySelector('.scroll-progress');
+    let scrollTicking = false;
+    function updateScrollProgress(){
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1,Math.max(0,window.scrollY / scrollable)) : 0;
+      progressBar.style.width = `${progress * 100}%`;
+      scrollTicking = false;
+    }
+    window.addEventListener('scroll',()=>{
+      if(!scrollTicking){
+        requestAnimationFrame(updateScrollProgress);
+        scrollTicking = true;
+      }
+    },{passive:true});
+    updateScrollProgress();
+
+    const serviceItems=[...document.querySelectorAll('.service-item')],serviceVisuals=[...document.querySelectorAll('.service-visual-panel')];
+    function activateService(index,focus=false){serviceItems.forEach((item,i)=>{const on=i===index;item.classList.toggle('active',on);item.setAttribute('aria-selected',String(on));item.tabIndex=on?0:-1;serviceVisuals[i]?.classList.toggle('active',on)});if(focus)serviceItems[index]?.focus({preventScroll:true})}
+    serviceItems.forEach((item,index)=>{item.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')activateService(index)});item.addEventListener('click',()=>activateService(index));item.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(index+1)%serviceItems.length;if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(index-1+serviceItems.length)%serviceItems.length;if(n!==null){e.preventDefault();activateService(n,true)}})});
+
+
+    const faqItems=[...document.querySelectorAll('.faq-item')];
+    function openFaq(item){
+      faqItems.forEach(other=>{
+        const active=other===item;
+        other.classList.toggle('active',active);
+        other.querySelector('.faq-question').setAttribute('aria-expanded',String(active));
+      });
+    }
+    function closeFaq(item){
+      item.classList.remove('active');
+      item.querySelector('.faq-question').setAttribute('aria-expanded','false');
+    }
+    faqItems.forEach(item=>{
+      const button=item.querySelector('.faq-question');
+      item.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'||event.pointerType==='pen')openFaq(item)});
+      item.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse'||event.pointerType==='pen')closeFaq(item)});
+      button.addEventListener('focus',()=>openFaq(item));
+      button.addEventListener('click',()=>item.classList.contains('active')?closeFaq(item):openFaq(item));
+    });
+
+    /* ===== REVEALS ===== */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const processSection=document.querySelector('.zoho-process'),processStages=[...document.querySelectorAll('.process-stage')],processFill=document.querySelector('.process-track-fill');
+    let processStarted=false,processAnimation=null;
+    function updateProcess(progress){
+      const clamped=Math.min(1,Math.max(0,progress));
+      if(processFill)processFill.style.width=`${clamped*100}%`;
+      processStages.forEach((stage,i)=>stage.classList.toggle('active',clamped>=i/(processStages.length-1)));
+    }
+    function startProcess(){
+      if(processStarted||!processStages.length)return;
+      processStarted=true;
+      const duration=7200,startTime=performance.now();
+      const animate=now=>{
+        const elapsed=Math.min(1,(now-startTime)/duration);
+        const smooth=elapsed*elapsed*(3-2*elapsed);
+        updateProcess(smooth);
+        if(elapsed<1)processAnimation=requestAnimationFrame(animate);
+      };
+      processAnimation=requestAnimationFrame(animate);
+    }
+    if(processSection){if(reduceMotion){processStages.forEach(stage=>stage.classList.add('active'));if(processFill)processFill.style.width='100%'}else{const processObserver=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){startProcess();processObserver.disconnect()}},{threshold:.28});processObserver.observe(processSection)}}
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if(reduceMotion){
+      revealItems.forEach(item=>item.classList.add('show'));
+    }else{
+      const revealObserver = new IntersectionObserver((entries,observer)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      },{threshold:.15});
+      revealItems.forEach(item=>revealObserver.observe(item));
+    }
+  </script>
+</body>
+</html>
