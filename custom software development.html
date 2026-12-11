@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bespoke web applications, internal tools, APIs and platforms designed around how Australian businesses work.">
+  <title>Custom Software Development Australia | Media Clock</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== GLOBAL ===== */
+    :root{
+      --navy:#192b33;
+      --navy-2:#122128;
+      --navy-3:#223a45;
+      --orange:#f15a26;
+      --orange-2:#ff7445;
+      --white:#fff;
+      --mist:#f3f6f7;
+      --ink:#15262e;
+      --muted:#63747c;
+      --para-dark:#b8c4c9;
+      --line:rgba(21,38,46,.13);
+      --line-dark:rgba(255,255,255,.13);
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px;overflow-x:hidden}
+    body{margin:0;font:16px/1.7 "DM Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip;background:var(--white)}
+    button,input,textarea,select{font:inherit}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3,h4,h5,h6{font-family:"Manrope",sans-serif;font-weight:700;letter-spacing:-.04em;margin:0}
+    .shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+    .section{padding:110px 0}
+    .accent{color:var(--orange)}
+    .scroll-progress{position:fixed;inset:0 auto auto 0;width:0;height:3px;background:var(--orange);z-index:100;pointer-events:none}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    .reveal.show{opacity:1;transform:none}
+    .delay-1{transition-delay:.1s}
+    .delay-2{transition-delay:.2s}
+    .delay-3{transition-delay:.3s}
+    :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;line-height:1.3}
+    .eyebrow::before{content:"";flex:0 0 28px;width:28px;height:2px;background:var(--orange)}
+    .section-heading{text-align:center;font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:12px;background:var(--orange);color:var(--white);font-size:16px;font-weight:800;line-height:1.2;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
+    .button:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(241,90,38,.35);background:var(--orange-2)}
+    .button--ghost{background:transparent;border-color:rgba(255,255,255,.24)}
+    .button--ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.42)}
+
+    /* ===== NAV ===== */
+    .site-nav{position:fixed;top:0;left:0;right:0;width:100%;padding:12px max(20px,calc((100% - 1180px)/2));border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:50;transition:background-color .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s var(--ease)}
+    .site-nav.nav-scrolled{background:rgba(25,43,51,.92);border-bottom-color:var(--line-dark);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .nav-logo{display:flex;align-items:center;flex:0 0 auto}
+    .nav-logo img{height:40px;width:auto}
+    .nav-links{display:flex;align-items:center;justify-content:center;gap:30px;margin-left:auto}
+    .nav-links a{color:var(--white);font-size:15px;font-weight:600;transition:color .25s var(--ease)}
+    .nav-links a:hover,.nav-links a.active{color:var(--orange)}
+    .nav-cta{margin-left:10px}
+    .menu-toggle{display:none;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:transparent;color:var(--white);font-weight:700;cursor:pointer}
+    .mobile-panel{display:none}
+
+    /* ===== HERO ===== */
+    .hero{position:relative;display:flex;flex-direction:column;min-height:92vh;padding-top:130px;background:#192b33;color:var(--white);isolation:isolate;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+    .hero::after{content:"";position:absolute;inset:0;background:rgba(25,43,51,.65);z-index:-1;pointer-events:none}
+    .hero-content{display:flex;align-items:center;flex:1;padding-bottom:72px}
+    .hero-copy{position:relative;z-index:2;max-width:900px}
+    .hero .eyebrow{color:var(--white);margin-bottom:24px}
+    .hero-title{font-size:clamp(52px,7.2vw,92px);line-height:.98}
+    .title-mask{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+    .title-line{display:block;transform:translateY(110%);animation:titleRise .9s var(--ease) forwards}
+    .title-mask:nth-child(2) .title-line{animation-delay:.1s}
+    .hero-lead{max-width:520px;margin:28px 0 0;color:#bdc9ce;font-size:19px;line-height:1.65}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+    @keyframes titleRise{to{transform:translateY(0)}}
+
+
+    /* ===== BUILD (SECTION 2) ===== */
+    .build{padding:110px 0;background:var(--white)}
+    .build-overview{display:grid;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);gap:clamp(54px,7vw,96px);align-items:center}
+    .build-copy{min-width:0}.build .eyebrow{color:var(--ink);margin-bottom:24px}
+    .build-title{font-size:clamp(40px,4.35vw,58px);line-height:1.04;max-width:none;white-space:nowrap}
+    .build-lead{max-width:650px;margin:28px 0 0;color:var(--muted);font-size:19px;line-height:1.65}
+    .overview-list{margin-top:34px;border-top:1px solid var(--line)}
+    .overview-item{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .overview-number{color:var(--orange);font-size:15px;font-weight:700;line-height:1.65}
+    .overview-text{max-width:620px;color:var(--ink);font-size:clamp(19px,1.55vw,23px);font-weight:500;line-height:1.4}
+    .overview-media{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:20px;background:#e9eef0}
+    .overview-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:var(--muted);font-size:12px;text-align:center}
+    .overview-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+    /* ===== WHY CUSTOM (SECTION 3) ===== */
+    .why-custom{padding:110px 0;background:#192b33;color:var(--white)}
+    .why-custom-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(64px,8vw,112px);align-items:start}
+    .why-custom-copy{position:sticky;top:130px;padding-right:clamp(0px,3vw,34px)}
+    .why-custom .eyebrow{color:var(--white);margin-bottom:26px}
+    .why-custom-title{max-width:640px;font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .why-custom-lead{max-width:560px;margin:28px 0 0;color:var(--para-dark);font-size:19px;line-height:1.65}
+    .why-custom-list{border-left:1px solid var(--line-dark);padding-left:clamp(34px,4vw,58px)}
+    .why-custom-item{display:grid;grid-template-columns:58px 1fr;gap:18px;padding:30px 0;border-bottom:1px solid var(--line-dark)}
+    .why-custom-item:first-child{padding-top:2px}.why-custom-item:last-child{border-bottom:0;padding-bottom:2px}
+    .why-custom-number{color:var(--orange);font-size:15px;font-weight:700;line-height:1.7}
+    .why-custom-item h3{color:var(--white);font-size:clamp(25px,2.4vw,34px);line-height:1.15}
+    .why-custom-item p{max-width:520px;margin:10px 0 0;color:var(--para-dark);font-size:17px;line-height:1.6}
+
+    /* ===== SELECTED WORK ===== */
+    .selected-work{padding:110px 0;background:var(--white)}
+    .selected-work-head{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:end;margin-bottom:58px}
+    .selected-work .eyebrow{color:var(--ink);margin-bottom:24px}
+    .selected-work-title{max-width:720px;font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .selected-work-intro{max-width:520px;margin:0 0 8px;color:var(--muted);font-size:20px;line-height:1.6}
+    .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--orange);border-left:1px solid var(--line)}
+    .work-card{display:flex;flex-direction:column;min-width:0;padding:24px 22px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+    .work-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .work-number{color:var(--orange);font-size:15px;font-weight:700}
+    .work-type{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.1em;text-align:right;text-transform:uppercase}
+    .work-media{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:#e9eef0}
+    .work-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:var(--muted);font-size:12px;text-align:center}
+    .work-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .6s var(--ease)}
+    .work-card h3{margin-top:22px;color:var(--ink);font-size:clamp(25px,2.4vw,34px);line-height:1.15}
+    .work-card p{margin:12px 0 22px;color:var(--muted);font-size:16px;line-height:1.55}
+    .work-result{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:700}
+    .work-result span{color:var(--orange);font-family:"Manrope",sans-serif;font-size:20px;line-height:1;transition:transform .3s var(--ease)}
+    .portfolio-action{display:flex;justify-content:center;margin-top:46px}
+    .portfolio-button{min-width:170px}
+    @media (hover:hover) and (pointer:fine){
+      .work-card:hover .work-media img{transform:scale(1.035)}
+      .work-card:hover .work-result span{transform:translateX(5px)}
+    }
+
+    /* ===== SOLUTIONS GRID ===== */
+    .solutions-grid-section{padding:110px 0;background:#192b33;color:var(--white)}
+    .solutions-heading{text-align:center;margin-bottom:58px}
+    .solutions-heading .eyebrow{justify-content:center;color:var(--para-dark);margin-bottom:24px}
+    .solutions-title{max-width:920px;margin:0 auto;font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .solutions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--orange);border-left:1px solid var(--line-dark)}
+    .solution-item{display:flex;flex-direction:column;min-height:270px;padding:28px 26px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
+    .solution-check{display:grid;place-items:center;width:28px;height:28px;margin-bottom:auto;border:1px solid var(--orange);border-radius:50%;color:var(--orange);font-size:14px;font-weight:700;line-height:1}
+    .solution-item h3{max-width:310px;margin-top:42px;color:var(--white);font-size:clamp(25px,2.4vw,34px);line-height:1.15}
+    .solution-item p{max-width:330px;margin:14px 0 0;color:var(--para-dark);font-size:16px;line-height:1.6}
+    @media (hover:hover) and (pointer:fine){
+      .solution-item{transition:background-color .3s var(--ease)}
+      .solution-item:hover{background:var(--navy-2)}
+    }
+
+    /* ===== PROCESS ===== */
+    .process{padding:110px 0;background:var(--white);color:var(--ink)}
+    .process-layout{display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);gap:clamp(64px,8vw,118px);align-items:start}
+    .process-head{position:sticky;top:118px;padding-top:8px}
+    .process-head .eyebrow{color:var(--ink);margin-bottom:20px}
+    .process-title{max-width:500px;color:var(--ink);font-size:clamp(42px,4.8vw,64px);line-height:1.04;letter-spacing:-.04em}
+    .process-intro{max-width:460px;margin:24px 0 0;color:var(--muted);font-size:18px;line-height:1.7}
+    .process-track{position:relative;height:auto}
+    .process-sticky{position:static;height:auto;display:block}
+    .process-list{position:relative;margin:0;padding:0 0 0 44px;list-style:none;--p:0}
+    .process-list::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;border-radius:999px;background:var(--line)}
+    .process-list::after{content:"";position:absolute;left:0;top:0;width:4px;height:100%;border-radius:999px;background:var(--orange);transform:scaleY(var(--p));transform-origin:top;transition:transform .18s linear}
+    .process-step{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:22px;align-items:start;min-height:145px;padding:26px 0;border-top:1px solid var(--line);opacity:.36;transform:translateX(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+    .process-step:last-child{border-bottom:1px solid var(--line)}
+    .process-step::before{content:"";position:absolute;left:-51px;top:50%;width:18px;height:18px;border:3px solid var(--white);border-radius:50%;background:#c9d2d6;box-shadow:0 0 0 1px var(--line);transform:translateY(-50%);transition:background-color .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease)}
+    .process-step.done{opacity:.68;transform:none}
+    .process-step.active{opacity:1;transform:none}
+    .process-step.done::before,.process-step.active::before{background:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+    .process-step.active::before{transform:translateY(-50%) scale(1.16)}
+    .process-number{padding-top:4px;font-family:"Manrope",sans-serif;font-size:15px;font-weight:800;line-height:1;color:var(--orange)}
+    .process-copy{min-width:0}
+    .process-step h3{margin:0;color:var(--ink);font-size:clamp(24px,2.4vw,34px);line-height:1.15}
+    .process-step p{max-width:58ch;margin:9px 0 0;color:var(--muted);font-size:16px;line-height:1.6}
+    .process-image{display:none}
+
+    @media (max-width:900px){
+      .process{padding:84px 0}
+      .process-layout{grid-template-columns:1fr;gap:46px}
+      .process-head{position:static;padding-top:0;text-align:center}
+      .process-head .eyebrow{justify-content:center}
+      .process-title,.process-intro{margin-left:auto;margin-right:auto}
+      .process-list{padding-left:34px}
+      .process-step{grid-template-columns:48px minmax(0,1fr);min-height:0;padding:24px 0;opacity:1;transform:none}
+      .process-step::before{left:-41px}
+      .process-list::after{transform:scaleY(1)}
+    }
+
+    @media (max-width:560px){
+      .process-head{text-align:left}
+      .process-head .eyebrow{justify-content:flex-start}
+      .process-title,.process-intro{margin-left:0;margin-right:0}
+      .process-list{padding-left:28px}
+      .process-step{grid-template-columns:1fr;gap:10px;padding:24px 0}
+      .process-step::before{left:-35px;width:16px;height:16px}
+      .process-number{padding-top:0}
+    }
+    /* ===== TECH STACK ===== */
+    .tech-stack{padding:110px 0;background:#192b33;color:var(--white)}
+    .tech-stack-head{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(48px,7vw,96px);align-items:end;margin-bottom:58px}
+    .tech-stack .eyebrow{color:var(--white);margin-bottom:20px}
+    .tech-stack-title{max-width:720px;color:var(--white);font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .tech-stack-intro{max-width:540px;margin:0 0 8px;color:var(--para-dark);font-size:19px;line-height:1.7}
+    .tech-stack-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+    .tech-card{position:relative;display:flex;flex-direction:column;min-height:290px;padding:26px 24px;border:1px solid var(--line-dark);border-top:3px solid var(--orange);border-radius:16px;background:var(--navy-3);overflow:hidden;transition:transform .35s var(--ease),background-color .35s var(--ease),border-color .35s var(--ease)}
+    .tech-card:nth-child(-n+3){grid-column:span 2}
+    .tech-card:nth-child(n+4){grid-column:span 3;min-height:250px}
+    .tech-card-meta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+    .tech-card-number{color:var(--orange);font-family:"Manrope",sans-serif;font-size:18px;font-weight:800;line-height:1}
+    .tech-card-layer{color:var(--para-dark);font-size:11px;font-weight:700;letter-spacing:.1em;text-align:right;text-transform:uppercase}
+    .tech-card h3{color:var(--white);font-size:clamp(25px,2.4vw,34px);line-height:1.15}
+    .tech-card p{max-width:48ch;margin:12px 0 22px;color:var(--para-dark);font-size:16px;line-height:1.6}
+    .tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+    .tech-tag{display:inline-flex;align-items:center;min-height:34px;padding:5px 11px;border:1px solid var(--line-dark);border-radius:8px;background:rgba(18,33,40,.44);color:var(--white);font-size:13px;font-weight:600;line-height:1.2}
+    .tech-tag::before{content:"";width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--orange)}
+    @media (hover:hover) and (pointer:fine){
+      .tech-card:hover{transform:translateY(-5px);border-color:rgba(241,90,38,.44);background:#294550}
+    }
+    @media (max-width:900px){
+      .tech-stack{padding:84px 0}
+      .tech-stack-head{grid-template-columns:1fr;gap:24px;margin-bottom:46px}
+      .tech-stack-intro{max-width:680px}
+      .tech-stack-grid{grid-template-columns:1fr 1fr}
+      .tech-card:nth-child(n){grid-column:auto;min-height:260px}
+      .tech-card:last-child{grid-column:1/-1}
+    }
+    @media (max-width:620px){
+      .tech-stack-grid{grid-template-columns:1fr;gap:16px}
+      .tech-card:nth-child(n){grid-column:auto;min-height:0;padding:24px 20px}
+    }
+
+    /* ===== CASE STUDIES ===== */
+    .case-studies{padding:110px 0;background:var(--white);color:var(--ink)}
+    .case-studies-head{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(48px,7vw,96px);align-items:end;margin-bottom:58px}
+    .case-studies .eyebrow{color:var(--ink);margin-bottom:20px}
+    .case-studies-title{max-width:760px;color:var(--ink);font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .case-studies-intro{max-width:540px;margin:0 0 8px;color:var(--muted);font-size:19px;line-height:1.7}
+    .case-studies-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .case-study-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--white);overflow:hidden;transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+    .case-study-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9eef0}
+    .case-study-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:var(--muted);font-size:12px;text-align:center}
+    .case-study-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .65s var(--ease)}
+    .case-study-body{display:flex;flex:1;flex-direction:column;padding:26px 24px 24px}
+    .case-study-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .case-study-number{color:var(--orange);font-family:"Manrope",sans-serif;font-size:16px;font-weight:800}
+    .case-study-type{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-align:right;text-transform:uppercase}
+    .case-study-card h3{color:var(--ink);font-size:clamp(25px,2.4vw,34px);line-height:1.15}
+    .case-study-card p{margin:13px 0 24px;color:var(--muted);font-size:16px;line-height:1.6}
+    .case-study-link{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:800}
+    .case-study-link span{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--orange);font-family:"Manrope",sans-serif;font-size:17px;transition:all .3s var(--ease)}
+    .case-studies-action{display:flex;justify-content:center;margin-top:46px}.case-studies-button{min-width:210px}
+    @media (hover:hover) and (pointer:fine){.case-study-card:hover{transform:translateY(-6px);border-color:rgba(241,90,38,.36);box-shadow:0 18px 40px rgba(21,38,46,.1)}.case-study-card:hover .case-study-media img{transform:scale(1.04)}.case-study-card:hover .case-study-link span{transform:rotate(45deg);border-color:var(--orange);background:var(--orange);color:var(--white)}}
+    @media (max-width:900px){.case-studies{padding:84px 0}.case-studies-head{grid-template-columns:1fr;gap:24px;margin-bottom:46px}.case-studies-intro{max-width:680px}.case-studies-grid{grid-template-columns:1fr 1fr}.case-study-card:last-child{grid-column:1/-1}}
+    @media (max-width:620px){.case-studies-grid{grid-template-columns:1fr;gap:18px}.case-study-card:last-child{grid-column:auto}.case-study-body{padding:24px 20px 22px}.case-studies-action{margin-top:36px}}
+    /* ===== WHY MEDIA CLOCK ===== */
+    .why-media-clock{padding:110px 0;background:#192b33;color:var(--white)}
+    .why-media-clock-head{max-width:900px;margin:0 auto 62px;text-align:center}
+    .why-media-clock .eyebrow{justify-content:center;color:var(--white);margin-bottom:22px}
+    .why-media-clock-title{color:var(--white);font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .why-media-clock-kicker{display:block;margin-top:8px;color:var(--orange)}
+    .why-media-clock-lead{max-width:700px;margin:26px auto 0;color:var(--para-dark);font-size:19px;line-height:1.7}
+    .why-media-clock-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
+    .why-media-clock-item{position:relative;min-width:0;padding:34px 28px 38px;border-right:1px solid var(--line-dark);overflow:hidden}
+    .why-media-clock-item:last-child{border-right:0}
+    .why-media-clock-item::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+    .why-media-clock-label{display:block;margin-bottom:26px;color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .why-media-clock-item h3{max-width:10em;color:var(--white);font-size:clamp(28px,2.7vw,38px);line-height:1.12}
+    .why-media-clock-item p{max-width:34ch;margin:18px 0 0;color:var(--para-dark);font-size:16px;line-height:1.65}
+    @media (hover:hover) and (pointer:fine){
+      .why-media-clock-item{transition:background-color .35s var(--ease)}
+      .why-media-clock-item:hover{background:rgba(255,255,255,.025)}
+      .why-media-clock-item:hover::before{transform:scaleX(1)}
+    }
+    /* ===== ENGAGEMENT MODELS ===== */
+    .engagement-models{padding:110px 0;background:var(--white);color:var(--ink)}
+    .engagement-head{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(48px,7vw,96px);align-items:end;margin-bottom:62px}
+    .engagement-models .eyebrow{color:var(--ink);margin-bottom:20px}
+    .engagement-title{max-width:760px;color:var(--ink);font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .engagement-intro{max-width:540px;margin:0 0 8px;color:var(--muted);font-size:19px;line-height:1.7}
+    .engagement-list{border-top:1px solid var(--line)}
+    .engagement-row{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr);gap:clamp(48px,7vw,92px);align-items:center;padding:46px 0;border-bottom:1px solid var(--line)}
+    .engagement-media{position:relative;width:100%;aspect-ratio:13/9;overflow:hidden;border-radius:20px;background:#e9eef0}
+    .engagement-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:var(--muted);font-size:12px;text-align:center}
+    .engagement-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .65s var(--ease)}
+    .engagement-content{min-width:0}
+    .engagement-meta{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .engagement-number{color:var(--orange);font-family:"Manrope",sans-serif;font-size:16px;font-weight:800;line-height:1}
+    .engagement-label{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .engagement-content h3{max-width:650px;color:var(--ink);font-size:clamp(34px,3.8vw,50px);line-height:1.08}
+    .engagement-content>p{max-width:58ch;margin:17px 0 24px;color:var(--muted);font-size:17px;line-height:1.65}
+    .engagement-points{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+    .engagement-points li{position:relative;padding-left:23px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.5}
+    .engagement-points li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+    .engagement-action{display:flex;justify-content:center;margin-top:48px}
+    .engagement-button{min-width:190px}
+    @media (hover:hover) and (pointer:fine){
+      .engagement-row:hover .engagement-media img{transform:scale(1.04)}
+    }
+    @media (max-width:900px){
+      .engagement-models{padding:84px 0}
+      .engagement-head{grid-template-columns:1fr;gap:24px;margin-bottom:48px}
+      .engagement-intro{max-width:680px}
+      .engagement-row{grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:38px;padding:38px 0}
+    }
+    @media (max-width:680px){
+      .engagement-row{grid-template-columns:1fr;gap:28px;padding:34px 0}
+      .engagement-media{border-radius:16px}
+      .engagement-content h3{font-size:clamp(30px,8vw,40px)}
+      .engagement-action{margin-top:38px}
+    }
+
+    /* ===== FAQ ===== */
+    .faq-section{padding:110px 0;background:#192b33;color:var(--white)}
+    .faq-layout{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:clamp(64px,8vw,118px);align-items:start}
+    .faq-head{position:sticky;top:118px;padding-top:6px}
+    .faq-head .eyebrow{color:var(--para-dark);margin-bottom:20px}
+    .faq-title{max-width:430px;color:var(--white);font-size:clamp(46px,5.5vw,70px);line-height:1.04}
+    .faq-title .accent{display:block;color:var(--orange)}
+    .faq-intro{max-width:420px;margin:24px 0 0;color:var(--para-dark);font-size:18px;line-height:1.7}
+    .faq-list{border-top:1px solid var(--line-dark)}
+        .faq-item{border-bottom:1px solid var(--line-dark)}
+    .faq-question{display:grid;grid-template-columns:46px minmax(0,1fr) 42px;gap:16px;align-items:center;width:100%;padding:25px 4px;border:0;background:transparent;color:var(--white);text-align:left;cursor:pointer}
+    .faq-number{color:var(--orange);font-family:"Manrope",sans-serif;font-size:14px;font-weight:800}
+    .faq-question-text{font-family:"Manrope",sans-serif;font-size:clamp(20px,2vw,27px);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+    .faq-icon{position:relative;width:38px;height:38px;border:1px solid rgba(255,255,255,.26);border-radius:50%;transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+    .faq-icon::before,.faq-icon::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--orange);transform:translate(-50%,-50%);transition:transform .3s var(--ease),background-color .3s var(--ease)}
+    .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+    .faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}
+    .faq-answer-inner{overflow:hidden}
+    .faq-answer p{max-width:68ch;margin:0;padding:0 62px 25px;color:var(--para-dark);font-size:16px;line-height:1.7}
+    .faq-item.open .faq-answer{grid-template-rows:1fr}
+    .faq-item.open .faq-icon{border-color:var(--orange);background:var(--orange);transform:rotate(45deg)}
+    .faq-item.open .faq-icon::before,.faq-item.open .faq-icon::after{background:var(--white)}
+    @media (hover:hover) and (pointer:fine){
+      .faq-item:hover .faq-answer{grid-template-rows:1fr}
+      .faq-item:hover .faq-icon{border-color:var(--orange);background:var(--orange);transform:rotate(45deg)}
+      .faq-item:hover .faq-icon::before,.faq-item:hover .faq-icon::after{background:var(--white)}
+      .faq-question:hover .faq-question-text{color:var(--orange)}
+    }
+    @media (max-width:900px){
+      .faq-section{padding:84px 0}
+      .faq-layout{grid-template-columns:1fr;gap:44px}
+      .faq-head{position:static;padding-top:0}
+    }
+    @media (max-width:560px){
+      .faq-question{grid-template-columns:36px minmax(0,1fr) 36px;gap:10px;padding:22px 0}
+      .faq-icon{width:34px;height:34px}
+      .faq-answer p{padding:0 0 23px 46px}
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section{padding:110px 0;background:var(--white);color:var(--ink)}
+    .contact-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(480px,1.08fr);gap:clamp(64px,8vw,112px);align-items:start}
+    .contact-copy{padding-top:8px}
+    .contact-section .eyebrow{color:var(--ink);margin-bottom:28px}
+    .contact-title{max-width:680px;color:var(--ink);font-size:clamp(52px,6.1vw,78px);line-height:1.02}
+    .contact-lead{max-width:620px;margin:28px 0 0;color:var(--muted);font-size:19px;line-height:1.75}
+    .contact-points{display:flex;flex-wrap:wrap;gap:18px 34px;margin:40px 0 0;padding:0;list-style:none}
+    .contact-points li{color:var(--muted);font-size:15px;line-height:1.5}
+    .contact-points li span{margin-right:9px;color:var(--orange);font-weight:800}
+    .contact-form{padding:clamp(30px,4vw,48px);border:1px solid var(--line);border-radius:34px;background:var(--white);box-shadow:0 24px 60px rgba(21,38,46,.08)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+    .form-field{display:grid;gap:10px}
+    .form-field--full{grid-column:1/-1}
+    .form-field label{color:var(--ink);font-size:14px;font-weight:700}
+    .form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid rgba(21,38,46,.16);border-radius:13px;background:#f7f9fa;color:var(--ink);outline:0;transition:border-color .25s var(--ease),background-color .25s var(--ease),box-shadow .25s var(--ease)}
+    .form-field input,.form-field select{height:64px;padding:0 16px}
+    .form-field textarea{min-height:138px;padding:15px 16px;resize:vertical}
+    .form-field input::placeholder,.form-field textarea::placeholder{color:#88979d}
+    .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--orange);background:var(--white);box-shadow:0 0 0 3px rgba(241,90,38,.12)}
+    .contact-submit{width:100%;min-height:60px;margin-top:20px}
+    .form-note{margin:13px 0 0;color:var(--muted);font-size:13px;line-height:1.5;text-align:center}
+    @media (max-width:900px){
+      .contact-section{padding:84px 0}
+      .contact-layout{grid-template-columns:1fr;gap:52px}
+    }
+    @media (max-width:620px){
+      .form-grid{grid-template-columns:1fr}
+      .form-field--full{grid-column:auto}
+      .contact-form{padding:26px 18px;border-radius:20px}
+      .contact-points{display:grid;gap:12px}
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer{background:#192b33;color:var(--white)}
+    .footer-main{display:grid;grid-template-columns:1.25fr .75fr .75fr;gap:clamp(52px,8vw,110px);padding:72px 0 56px}
+    .footer-brand img{width:auto;height:42px}
+    .footer-brand p{max-width:430px;margin:22px 0 0;color:var(--para-dark);font-size:16px;line-height:1.7}
+    .footer-column h2{color:var(--white);font-family:"DM Sans",sans-serif;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .footer-links{display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none}
+    .footer-links a{color:var(--para-dark);font-size:15px;font-weight:500;transition:color .25s var(--ease)}
+    .footer-links a:hover{color:var(--orange)}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border-top:1px solid var(--line-dark);color:var(--para-dark);font-size:13px}
+    .footer-legal{display:flex;flex-wrap:wrap;gap:20px}
+    .footer-legal a:hover{color:var(--orange)}
+    @media (max-width:900px){
+      .contact-section{padding:84px 0}
+      .contact-layout{grid-template-columns:1fr;gap:52px}
+      .contact-copy{position:static;padding-top:0}
+      .footer-main{grid-template-columns:1fr 1fr;gap:46px}
+      .footer-brand{grid-column:1/-1}
+    }
+    @media (max-width:620px){
+      .form-grid{grid-template-columns:1fr}
+      .form-field--full{grid-column:auto}
+      .contact-form{padding:24px 18px;border-radius:16px}
+      .footer-main{grid-template-columns:1fr;padding:60px 0 44px}
+      .footer-brand{grid-column:auto}
+      .footer-bottom{align-items:flex-start;flex-direction:column}
+    }
+
+    @media (max-width:980px){
+      .why-media-clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .why-media-clock-item:nth-child(2){border-right:0}
+      .why-media-clock-item:nth-child(-n+2){border-bottom:1px solid var(--line-dark)}
+    }
+    @media (max-width:620px){
+      .why-media-clock{padding:84px 0}
+      .why-media-clock-head{margin-bottom:44px;text-align:left}
+      .why-media-clock .eyebrow{justify-content:flex-start}
+      .why-media-clock-lead{margin-left:0;font-size:18px}
+      .why-media-clock-grid{grid-template-columns:1fr}
+      .why-media-clock-item{padding:30px 0;border-right:0;border-bottom:1px solid var(--line-dark)}
+      .why-media-clock-item:nth-child(-n+2){border-bottom:1px solid var(--line-dark)}
+      .why-media-clock-item:last-child{border-bottom:0}
+    }
+
+    @media (max-width:980px){
+      .nav-links,.nav-cta{display:none}
+      .menu-toggle{display:inline-flex;margin-left:auto}
+      .mobile-panel{position:absolute;top:calc(100% + 10px);left:0;right:0;display:grid;gap:4px;padding:12px;border:1px solid var(--line-dark);border-radius:16px;background:rgba(25,43,51,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
+      .mobile-panel.open{opacity:1;visibility:visible;transform:none}
+      .mobile-panel a{padding:11px 12px;border-radius:10px;color:var(--white);font-size:15px;font-weight:600}
+      .mobile-panel a:hover,.mobile-panel a.active{color:var(--orange);background:rgba(255,255,255,.05)}
+      .mobile-panel .button{margin-top:6px}
+      .hero-content{grid-template-columns:1fr;gap:24px;padding-top:40px}
+      .build-overview{grid-template-columns:1fr;gap:52px}
+      .build-title{white-space:normal}
+      .overview-media{max-width:760px}
+      .why-custom-grid{grid-template-columns:1fr;gap:58px}
+      .why-custom-copy{position:static;padding-right:0}
+      .why-custom-list{border-left:0;border-top:1px solid var(--line-dark);padding-left:0}
+      .selected-work-head{grid-template-columns:1fr;gap:26px}
+      .selected-work-intro{max-width:680px}
+      .work-grid{grid-template-columns:1fr 1fr}
+      .work-card:last-child{grid-column:1/-1}
+      .solutions-grid{grid-template-columns:1fr 1fr}
+      .build-title{grid-column:2;grid-row:1;margin-bottom:26px}
+    }
+
+    @media (max-width:760px){
+      .section{padding:84px 0}
+      .build,.why-custom,.selected-work,.solutions-grid-section{padding:84px 0}
+      .hero{padding-top:118px}
+      .hero-content{padding-bottom:54px}
+    }
+
+    @media (max-width:680px){
+      .work-grid{grid-template-columns:1fr}
+      .work-card:last-child{grid-column:auto}
+      .selected-work-head{margin-bottom:42px}
+      .work-card{padding:22px 18px}
+      .portfolio-action{margin-top:36px}
+      .solutions-grid{grid-template-columns:1fr}
+      .solution-item{min-height:240px;padding:26px 22px}
+      .solutions-heading{margin-bottom:44px}
+      .build-title{grid-column:1;grid-row:3;margin:0;font-size:clamp(26px,7vw,32px)}
+    }
+
+    @media (max-width:650px){
+      .hero-title{font-size:clamp(46px,14vw,70px)}
+      .section-heading{font-size:clamp(40px,11vw,58px)}
+      .hero-lead{font-size:18px}
+      .hero-actions{align-items:stretch;flex-direction:column}
+      .hero-actions .button{width:100%}
+    }
+
+    @media (max-width:390px){
+      .shell{width:min(100% - 28px,1180px)}
+      .site-nav{width:100%;padding:10px 14px}
+      .nav-logo img{height:36px}
+      .hero-title{font-size:46px}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+      .title-line{transform:none}
+      .mini-header,.mini-hero{opacity:1;transform:none}
+      .mini-card,.chart-card{opacity:1;transform:none}
+      .process-track{height:auto}
+      .process-sticky{position:static;height:auto;display:block;overflow:visible;padding:110px 0}
+      .process-step,.process-step.done,.process-step.active{opacity:1;transform:none}
+      .process-step .process-image,.process-step.active .process-image{filter:none;transform:none;box-shadow:none}
+      .process-step::before,.process-list::after{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html" aria-label="Media Clock home">
+        <img src="assets/logo.png" alt="Media Clock" height="40">
+      </a>
+      <div class="nav-links">
+        <a href="index.html#about">About</a>
+        <a class="active" href="index.html#services" aria-current="page">Services</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#process">Process</a>
+      </div>
+      <a class="button nav-cta" href="#contact">Start a project</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+    <div class="mobile-panel" id="mobile-menu">
+      <a href="index.html#about">About</a>
+      <a class="active" href="index.html#services" aria-current="page">Services</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#process">Process</a>
+      <a class="button" href="#contact">Start a project</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-bg" src="assets/custom/hero.png" alt="" aria-hidden="true" onerror="this.remove()">
+      <div class="shell hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow">Custom software development</div>
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-mask"><span class="title-line">Software built around</span></span>
+            <span class="title-mask"><span class="title-line accent">how you work.</span></span>
+          </h1>
+          <p class="hero-lead">Web applications, internal tools, APIs and platforms, designed and built around how your business really works.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Book a free scoping call ↗</a>
+            <a class="button button--ghost" href="#build">See what we build</a>
+          </div>
+        </div>
+        </div>
+      </section>
+
+    <section class="build" id="build" aria-labelledby="build-title"><div class="shell build-overview"><div class="build-copy"><div class="eyebrow reveal">Overview</div><h2 class="build-title reveal delay-1" id="build-title">Software that fits<br><span class="accent">your business.</span></h2><p class="build-lead reveal delay-2">We design and build custom web and mobile software around your processes, so your team works faster with tools made for them.</p><div class="overview-list reveal delay-3"><div class="overview-item"><span class="overview-number">01</span><span class="overview-text">Businesses held back by disconnected tools and manual work.</span></div><div class="overview-item"><span class="overview-number">02</span><span class="overview-text">Teams with a clear idea who need a reliable partner to build it.</span></div><div class="overview-item"><span class="overview-number">03</span><span class="overview-text">Companies that need a mobile app or portal their customers can use.</span></div></div></div><div class="overview-media reveal delay-2"><div class="overview-placeholder">Image placeholder: assets/custom/overview.png</div><img src="assets/custom/overview.png" alt="Team planning custom software around a meeting table" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div></div></section>
+    <section class="why-custom" aria-labelledby="why-custom-title"><div class="shell why-custom-grid"><div class="why-custom-copy"><div class="eyebrow reveal">Why custom</div><h2 class="why-custom-title reveal delay-1" id="why-custom-title">When standard software <span class="accent">starts holding you back.</span></h2><p class="why-custom-lead reveal delay-2">Ready-made tools can help you get started. As your business grows, disconnected systems and manual work begin costing more than software built properly around you.</p></div><div class="why-custom-list reveal delay-2"><article class="why-custom-item"><span class="why-custom-number">01</span><div><h3>Rigid workflows</h3><p>Stop changing the way your team works to fit someone else’s product.</p></div></article><article class="why-custom-item"><span class="why-custom-number">02</span><div><h3>Disconnected tools</h3><p>Bring scattered apps, spreadsheets and data into one reliable system.</p></div></article><article class="why-custom-item"><span class="why-custom-number">03</span><div><h3>Scaling limits</h3><p>Remove the bottlenecks that appear as customer demand, data and teams grow.</p></div></article><article class="why-custom-item"><span class="why-custom-number">04</span><div><h3>Rising software costs</h3><p>Reduce compounding licence fees and invest in technology your business controls.</p></div></article></div></div></section>
+    <section class="selected-work" id="work" aria-labelledby="selected-work-title">
+      <div class="shell">
+        <header class="selected-work-head">
+          <div>
+            <div class="eyebrow reveal">Selected work</div>
+            <h2 class="selected-work-title reveal delay-1" id="selected-work-title">Custom software <span class="accent">delivered at scale.</span></h2>
+          </div>
+          <p class="selected-work-intro reveal delay-2">A look at bespoke platforms, internal tools and integrations engineered around real business needs.</p>
+        </header>
+        <div class="work-grid reveal delay-2">
+          <article class="work-card">
+            <div class="work-meta"><span class="work-number">01</span><span class="work-type">Logistics · Web app</span></div>
+            <div class="work-media"><div class="work-placeholder">Image placeholder: assets/custom/project-1.png</div><img src="assets/custom/project-1.png" alt="Logistics web application dashboard interface" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div>
+            <h3>Logistics operations portal</h3><p>One place for live route tracking, dispatch, driver workflows and operational reporting.</p><div class="work-result">Faster, clearer dispatch <span aria-hidden="true">→</span></div>
+          </article>
+          <article class="work-card">
+            <div class="work-meta"><span class="work-number">02</span><span class="work-type">Finance · SaaS platform</span></div>
+            <div class="work-media"><div class="work-placeholder">Image placeholder: assets/custom/project-2.png</div><img src="assets/custom/project-2.png" alt="Financial software platform dashboard interface" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div>
+            <h3>Financial management platform</h3><p>Forecasting, reconciliation and reporting tools built around complex finance workflows.</p><div class="work-result">Reliable data at scale <span aria-hidden="true">→</span></div>
+          </article>
+          <article class="work-card">
+            <div class="work-meta"><span class="work-number">03</span><span class="work-type">Operations · Mobile &amp; API</span></div>
+            <div class="work-media"><div class="work-placeholder">Image placeholder: assets/custom/project-3.png</div><img src="assets/custom/project-3.png" alt="Mobile field operations application and API interface" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div>
+            <h3>Field operations application</h3><p>A practical mobile experience connected directly to scheduling, inventory and core systems.</p><div class="work-result">Less manual administration <span aria-hidden="true">→</span></div>
+          </article>
+        </div>
+        <div class="portfolio-action reveal delay-2"><a class="button portfolio-button" href="index.html#work">Visit portfolio</a></div>
+      </div>
+    </section>
+
+    <section class="solutions-grid-section" aria-labelledby="solutions-grid-title">
+      <div class="shell">
+        <header class="solutions-heading">
+          <div class="eyebrow reveal">What we build</div>
+          <h2 class="solutions-title reveal delay-1" id="solutions-grid-title">Custom software for <span class="accent">every part of your business.</span></h2>
+        </header>
+
+        <div class="solutions-grid reveal delay-2">
+          <article class="solution-item">
+            <span class="solution-check" aria-hidden="true">✓</span>
+            <h3>Web applications</h3>
+            <p>Secure browser-based software built around complex workflows, teams and customer needs.</p>
+          </article>
+          <article class="solution-item">
+            <span class="solution-check" aria-hidden="true">✓</span>
+            <h3>Mobile applications</h3>
+            <p>Reliable iOS and Android experiences for customers, field teams and daily operations.</p>
+          </article>
+          <article class="solution-item">
+            <span class="solution-check" aria-hidden="true">✓</span>
+            <h3>Customer portals</h3>
+            <p>Simple self-service spaces for bookings, accounts, documents, payments and support.</p>
+          </article>
+          <article class="solution-item">
+            <span class="solution-check" aria-hidden="true">✓</span>
+            <h3>Internal tools and automation</h3>
+            <p>Purpose-built tools that replace spreadsheets, repeated data entry and manual handovers.</p>
+          </article>
+          <article class="solution-item">
+            <span class="solution-check" aria-hidden="true">✓</span>
+            <h3>Business platforms</h3>
+            <p>Scalable software foundations designed to support growing teams, services and customers.</p>
+          </article>
+          <article class="solution-item">
+            <span class="solution-check" aria-hidden="true">✓</span>
+            <h3>APIs and integrations</h3>
+            <p>Dependable connections between your CRM, accounting, payments and existing systems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="shell process-layout">
+        <header class="process-head">
+          <div class="eyebrow reveal">Our process</div>
+          <h2 class="process-title reveal delay-1" id="process-title">A clear path from <span class="accent">idea to impact.</span></h2>
+          <p class="process-intro reveal delay-2">A practical software workflow that keeps decisions clear, delivery visible and your team involved from discovery through long-term improvement.</p>
+        </header>
+
+        <div class="process-track">
+          <div class="process-sticky">
+            <ol class="process-list">
+              <li class="process-step reveal"><span class="process-number">01.</span><div class="process-copy"><h3>Discovery</h3><p>Mapping workflows, user needs and business goals before defining the right solution.</p></div></li>
+              <li class="process-step reveal"><span class="process-number">02.</span><div class="process-copy"><h3>Planning &amp; Design</h3><p>Shaping the architecture, prototypes and clear UI/UX specifications for your software.</p></div></li>
+              <li class="process-step reveal"><span class="process-number">03.</span><div class="process-copy"><h3>Development</h3><p>Building scalable, maintainable software in reviewable sprints with regular progress updates.</p></div></li>
+              <li class="process-step reveal"><span class="process-number">04.</span><div class="process-copy"><h3>Testing</h3><p>Validating functionality, security and performance before the software reaches your team.</p></div></li>
+              <li class="process-step reveal"><span class="process-number">05.</span><div class="process-copy"><h3>Launch</h3><p>Managing deployment, data migration and onboarding so the transition stays controlled.</p></div></li>
+              <li class="process-step reveal"><span class="process-number">06.</span><div class="process-copy"><h3>Support &amp; Improvement</h3><p>Monitoring performance, optimising workflows and adding useful features as your business grows.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tech-stack" aria-labelledby="tech-stack-title">
+      <div class="shell">
+        <header class="tech-stack-head">
+          <div>
+            <div class="eyebrow reveal">Tech stack</div>
+            <h2 class="tech-stack-title reveal delay-1" id="tech-stack-title">Modern foundations <span class="accent">built to last.</span></h2>
+          </div>
+          <p class="tech-stack-intro reveal delay-2">Reliable frameworks, cloud infrastructure and mobile technologies selected around your product, team and long-term growth.</p>
+        </header>
+        <div class="tech-stack-grid reveal delay-2">
+          <article class="tech-card"><div class="tech-card-meta"><span class="tech-card-number">01</span><span class="tech-card-layer">Interface layer</span></div><h3>Frontend</h3><p>Fast, accessible interfaces built for complex customer and operational workflows.</p><div class="tech-tags"><span class="tech-tag">React</span><span class="tech-tag">Next.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Vue.js</span><span class="tech-tag">Tailwind CSS</span></div></article>
+          <article class="tech-card"><div class="tech-card-meta"><span class="tech-card-number">02</span><span class="tech-card-layer">Core logic</span></div><h3>Backend</h3><p>Secure APIs and services engineered for reliability, clear maintenance and growth.</p><div class="tech-tags"><span class="tech-tag">Node.js</span><span class="tech-tag">Python</span><span class="tech-tag">.NET</span><span class="tech-tag">Go</span><span class="tech-tag">GraphQL</span></div></article>
+          <article class="tech-card"><div class="tech-card-meta"><span class="tech-card-number">03</span><span class="tech-card-layer">Data layer</span></div><h3>Databases</h3><p>Structured, dependable data systems designed for reporting, search and real-time use.</p><div class="tech-tags"><span class="tech-tag">PostgreSQL</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Redis</span><span class="tech-tag">MySQL</span></div></article>
+          <article class="tech-card"><div class="tech-card-meta"><span class="tech-card-number">04</span><span class="tech-card-layer">Infrastructure</span></div><h3>Cloud and DevOps</h3><p>Automated deployments, secure environments and infrastructure that scales with demand.</p><div class="tech-tags"><span class="tech-tag">AWS</span><span class="tech-tag">Google Cloud</span><span class="tech-tag">Azure</span><span class="tech-tag">Docker</span><span class="tech-tag">Kubernetes</span></div></article>
+          <article class="tech-card"><div class="tech-card-meta"><span class="tech-card-number">05</span><span class="tech-card-layer">Mobile delivery</span></div><h3>Mobile</h3><p>Reliable iOS and Android applications for customers, teams and field operations.</p><div class="tech-tags"><span class="tech-tag">React Native</span><span class="tech-tag">Flutter</span><span class="tech-tag">Swift</span><span class="tech-tag">Kotlin</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-studies" id="case-studies" aria-labelledby="case-studies-title"><div class="shell"><header class="case-studies-head"><div><div class="eyebrow reveal">Featured case studies</div><h2 class="case-studies-title reveal delay-1" id="case-studies-title">Software built around <span class="accent">real business challenges.</span></h2></div><p class="case-studies-intro reveal delay-2">Explore custom platforms and applications designed to simplify operations, support teams and improve the customer experience.</p></header><div class="case-studies-grid">        <a class="case-study-card reveal " href="case-studies/total-inspection.html" aria-label="View the Total Inspection case study"><div class="case-study-media"><div class="case-study-placeholder">Image placeholder: assets/custom/case-1.png</div><img src="assets/custom/case-1.png" alt="Total Inspection mobile application and management dashboard" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><div class="case-study-body"><div class="case-study-meta"><span class="case-study-number">01</span><span class="case-study-type">Inspections · Mobile & Web</span></div><h3>Total Inspection</h3><p>A custom inspection management platform helping field teams capture findings, produce reports and manage operational workflows across mobile and desktop.</p><div class="case-study-link">View case study <span aria-hidden="true">↗</span></div></div></a>
+        <a class="case-study-card reveal delay-1" href="case-studies/project-two.html" aria-label="View the Operations Platform case study"><div class="case-study-media"><div class="case-study-placeholder">Image placeholder: assets/custom/case-2.png</div><img src="assets/custom/case-2.png" alt="Custom operations platform dashboard placeholder" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><div class="case-study-body"><div class="case-study-meta"><span class="case-study-number">02</span><span class="case-study-type">Operations · Web Platform</span></div><h3>Operations Platform</h3><p>A centralised business platform designed to replace disconnected tools, automate repetitive work and give teams clearer operational visibility.</p><div class="case-study-link">View case study <span aria-hidden="true">↗</span></div></div></a>
+        <a class="case-study-card reveal delay-2" href="case-studies/project-three.html" aria-label="View the Customer Portal case study"><div class="case-study-media"><div class="case-study-placeholder">Image placeholder: assets/custom/case-3.png</div><img src="assets/custom/case-3.png" alt="Custom customer portal interface placeholder" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div><div class="case-study-body"><div class="case-study-meta"><span class="case-study-number">03</span><span class="case-study-type">Customer Experience · Portal</span></div><h3>Customer Portal</h3><p>A secure self-service experience built to simplify customer communication, documents, bookings and account management in one place.</p><div class="case-study-link">View case study <span aria-hidden="true">↗</span></div></div></a></div><div class="case-studies-action reveal delay-2"><a class="button case-studies-button" href="index.html#work">View all case studies</a></div></div></section>
+    <section class="why-media-clock" aria-labelledby="why-media-clock-title">
+      <div class="shell">
+        <header class="why-media-clock-head">
+          <div class="eyebrow reveal">Why Media Clock</div>
+          <h2 class="why-media-clock-title reveal delay-1" id="why-media-clock-title">One team. Clear ownership.<span class="why-media-clock-kicker">From first brief to future releases.</span></h2>
+          <p class="why-media-clock-lead reveal delay-2">Strategy, design, development and support stay connected, so decisions are faster and responsibility is always clear.</p>
+        </header>
+
+        <div class="why-media-clock-grid reveal delay-2">
+          <article class="why-media-clock-item">
+            <span class="why-media-clock-label">Local collaboration</span>
+            <h3>Built for Australian businesses.</h3>
+            <p>Clear communication, practical working hours and a team that understands the local business environment.</p>
+          </article>
+          <article class="why-media-clock-item">
+            <span class="why-media-clock-label">One connected team</span>
+            <h3>No hand-offs between agencies.</h3>
+            <p>Strategy, UI/UX, engineering, testing and launch remain under one delivery team.</p>
+          </article>
+          <article class="why-media-clock-item">
+            <span class="why-media-clock-label">Visible delivery</span>
+            <h3>You always know what is happening.</h3>
+            <p>Reviewable milestones, regular demonstrations and direct access to the people building the product.</p>
+          </article>
+          <article class="why-media-clock-item">
+            <span class="why-media-clock-label">Long-term ownership</span>
+            <h3>Support does not end at launch.</h3>
+            <p>Maintenance, monitoring and future releases keep the software useful as the business changes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="engagement-models" aria-labelledby="engagement-title">
+      <div class="shell">
+        <header class="engagement-head">
+          <div>
+            <div class="eyebrow reveal">Engagement models</div>
+            <h2 class="engagement-title reveal delay-1" id="engagement-title">Choose the way <span class="accent">we build together.</span></h2>
+          </div>
+          <p class="engagement-intro reveal delay-2">Whether the scope is defined or still evolving, we structure the engagement around your product, priorities and internal capacity.</p>
+        </header>
+
+        <div class="engagement-list">
+          <article class="engagement-row reveal">
+            <div class="engagement-media">
+              <div class="engagement-placeholder">Image placeholder: assets/custom/engagement-1.png</div>
+              <img src="assets/custom/engagement-1.png" alt="Software planning workshop with product roadmap and wireframes" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">
+            </div>
+            <div class="engagement-content">
+              <div class="engagement-meta"><span class="engagement-number">01.</span><span class="engagement-label">Defined project</span></div>
+              <h3>A clear scope with a clear path to launch.</h3>
+              <p>Best for MVPs, portals and focused software projects with agreed requirements, deliverables and timelines.</p>
+              <ul class="engagement-points"><li>Agreed scope and milestones</li><li>Defined timeline and investment</li><li>Structured reviews and handover</li></ul>
+            </div>
+          </article>
+
+          <article class="engagement-row reveal delay-1">
+            <div class="engagement-media">
+              <div class="engagement-placeholder">Image placeholder: assets/custom/engagement-2.png</div>
+              <img src="assets/custom/engagement-2.png" alt="Software team reviewing a product dashboard and sprint board" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">
+            </div>
+            <div class="engagement-content">
+              <div class="engagement-meta"><span class="engagement-number">02.</span><span class="engagement-label">Flexible delivery</span></div>
+              <h3>A consistent team for an evolving product.</h3>
+              <p>Best for larger platforms and products that need continuous design, engineering and changing priorities.</p>
+              <ul class="engagement-points"><li>Dedicated design and development capacity</li><li>Flexible sprint priorities</li><li>Direct collaboration with your team</li></ul>
+            </div>
+          </article>
+
+          <article class="engagement-row reveal delay-2">
+            <div class="engagement-media">
+              <div class="engagement-placeholder">Image placeholder: assets/custom/engagement-3.png</div>
+              <img src="assets/custom/engagement-3.png" alt="Team monitoring and improving a live software platform" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">
+            </div>
+            <div class="engagement-content">
+              <div class="engagement-meta"><span class="engagement-number">03.</span><span class="engagement-label">Continuous improvement</span></div>
+              <h3>Keep your software reliable after launch.</h3>
+              <p>Best for businesses that need dependable maintenance, monitoring and continued feature development.</p>
+              <ul class="engagement-points"><li>Maintenance and security updates</li><li>Monitoring and performance optimisation</li><li>New features and integrations</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="engagement-action reveal delay-2">
+          <a class="button engagement-button" href="#contact">Discuss your project</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title"><div class="shell faq-layout"><header class="faq-head"><div class="eyebrow reveal">Frequently asked questions</div><h2 class="faq-title reveal delay-1" id="faq-title">Questions before <span class="accent">we start?</span></h2><p class="faq-intro reveal delay-2">Clear answers about scope, timing, ownership, integrations and what happens after launch.</p></header><div class="faq-list reveal delay-2">
+          <article class="faq-item open"><button class="faq-question" type="button" aria-expanded="true"><span class="faq-number">01.</span><span class="faq-question-text">How much does custom software development cost?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>The investment depends on the scope, number of platforms, integrations, data requirements and complexity. We define priorities during discovery, then provide a clear proposal with deliverables, stages and costs before development begins.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">02.</span><span class="faq-question-text">How long does a custom software project take?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>A focused MVP may take a few months, while a larger platform is usually delivered across planned stages. The timeline is confirmed after discovery and includes design, development, testing, launch and onboarding.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">03.</span><span class="faq-question-text">Will we own the software and source code?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Ownership terms are documented in the project agreement. After final payment, clients generally own the custom source code and project deliverables, excluding licensed third-party tools, frameworks and components.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">04.</span><span class="faq-question-text">Can you integrate with our existing systems?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Yes. We can connect custom software with CRMs, accounting platforms, payment providers, internal databases and third-party APIs, subject to the access and capabilities those systems provide.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">05.</span><span class="faq-question-text">What happens after launch?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>We can continue with monitoring, maintenance, security updates, performance optimisation, issue resolution and planned feature development through an ongoing support engagement.</p></div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span class="faq-number">06.</span><span class="faq-question-text">Can you improve or rebuild existing software?</span><span class="faq-icon" aria-hidden="true"></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Yes. We can review an existing product, identify technical and usability issues, improve selected areas or plan a staged rebuild that reduces disruption to current users and operations.</p></div></div></article>
+        </div></div></section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-layout">
+        <div class="contact-copy">
+          <div class="eyebrow reveal">Start a conversation</div>
+          <h2 class="contact-title reveal delay-1" id="contact-title">Ready for software that <span class="accent">works properly?</span></h2>
+          <p class="contact-lead reveal delay-2">Tell us about your processes, team and current tools. We’ll recommend a practical custom software approach, clear next steps and realistic timing.</p>
+          <ul class="contact-points reveal delay-3"><li><span>01</span>Free scoping call</li><li><span>02</span>Practical software advice</li><li><span>03</span>Clear next steps</li></ul>
+        </div>
+        <form class="contact-form reveal delay-2" action="#" method="post">
+          <div class="form-grid">
+            <div class="form-field"><label for="contact-name">First name</label><input id="contact-name" name="name" type="text" autocomplete="given-name" required></div>
+            <div class="form-field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="form-field"><label for="contact-phone">Contact number</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="form-field"><label for="contact-company">Company</label><input id="contact-company" name="company" type="text" autocomplete="organization"></div>
+            <div class="form-field form-field--full"><label for="contact-service">What do you need help with?</label><select id="contact-service" name="service" required><option value="" selected>Not sure yet</option><option>New custom software</option><option>Web application</option><option>Mobile application</option><option>Internal tool or workflow automation</option><option>API or third-party integration</option><option>Improve existing software</option><option>Ongoing support</option></select></div>
+            <div class="form-field form-field--full"><label for="contact-details">Tell us briefly about your software needs</label><textarea id="contact-details" name="details" required></textarea></div>
+          </div>
+          <button class="button contact-submit" type="submit">Book a free scoping call ↗</button>
+          <p class="form-note">We’ll review your enquiry and respond with the most practical next step.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- NEXT SECTION: Custom, low-code or off-the-shelf? (navy) -->
+  </main>
+
+  <script>
+    /* ===== NAV MENU ===== */
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.querySelector('.mobile-panel');
+
+    function closeMenu(){
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.setAttribute('aria-label','Open navigation menu');
+      menuToggle.textContent = 'Menu';
+    }
+
+    menuToggle.addEventListener('click',()=>{
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded',String(isOpen));
+      menuToggle.setAttribute('aria-label',isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape') closeMenu()});
+
+    /* ===== SCROLL PROGRESS ===== */
+    const progressBar = document.querySelector('.scroll-progress');
+    const siteNav = document.querySelector('.site-nav');
+    const heroSection = document.querySelector('.hero');
+    let scrollTicking = false;
+
+    function updateScrollProgress(){
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1,Math.max(0,window.scrollY / scrollable)) : 0;
+      progressBar.style.width = `${progress * 100}%`;
+      if(siteNav && heroSection){
+        const heroBottom = heroSection.getBoundingClientRect().bottom;
+        siteNav.classList.toggle('nav-scrolled',heroBottom <= siteNav.offsetHeight);
+      }
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll',()=>{
+      if(!scrollTicking){
+        requestAnimationFrame(updateScrollProgress);
+        scrollTicking = true;
+      }
+    },{passive:true});
+    updateScrollProgress();
+
+    /* ===== REVEALS ===== */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealItems = document.querySelectorAll('.reveal');
+
+    if(reduceMotion){
+      revealItems.forEach(item=>item.classList.add('show'));
+    }else{
+      const revealObserver = new IntersectionObserver((entries,observer)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      },{threshold:.15});
+      revealItems.forEach(item=>revealObserver.observe(item));
+    }
+
+    /* ===== PROCESS SCROLL ===== */
+    const processSection = document.querySelector('.process');
+    const processList = document.querySelector('.process-list');
+    const processSteps = [...document.querySelectorAll('.process-step')];
+    let processTicking = false;
+
+    function updateProcessProgress(){
+      if(!processSection || !processList || reduceMotion){
+        processSteps.forEach(step=>step.classList.remove('active','done'));
+        if(processList) processList.style.removeProperty('--p');
+        processTicking = false;
+        return;
+      }
+      const rect = processSection.getBoundingClientRect();
+      const start = window.innerHeight * .72;
+      const distance = Math.max(1,rect.height + window.innerHeight * .35);
+      const progress = Math.min(1,Math.max(0,(start - rect.top) / distance));
+      const activeIndex = Math.min(5,Math.floor(progress * 6));
+      processSteps.forEach((step,index)=>{
+        step.classList.toggle('done',index < activeIndex);
+        step.classList.toggle('active',index === activeIndex && progress > 0);
+      });
+      processList.style.setProperty('--p',progress);
+      processTicking = false;
+    }
+
+    function requestProcessUpdate(){
+      if(!processTicking){
+        requestAnimationFrame(updateProcessProgress);
+        processTicking = true;
+      }
+    }
+
+    if(processSection){
+      window.addEventListener('scroll',requestProcessUpdate,{passive:true});
+      window.addEventListener('resize',requestProcessUpdate,{passive:true});
+      window.addEventListener('load',requestProcessUpdate,{once:true});
+      updateProcessProgress();
+    }
+
+    /* ===== FAQ ===== */
+    const faqItems = [...document.querySelectorAll('.faq-item')];
+    faqItems.forEach(item=>{
+      const button = item.querySelector('.faq-question');
+      button.addEventListener('click',()=>{
+        const willOpen = !item.classList.contains('open');
+        faqItems.forEach(other=>{
+          other.classList.remove('open');
+          other.querySelector('.faq-question').setAttribute('aria-expanded','false');
+        });
+        if(willOpen){
+          item.classList.add('open');
+          button.setAttribute('aria-expanded','true');
+        }
+      });
+    });
+  </script>
+
+  <footer class="site-footer">
+    <div class="shell footer-main">
+      <div class="footer-brand">
+        <a href="index.html" aria-label="Media Clock home"><img src="assets/logo.png" alt="Media Clock" height="42"></a>
+        <p>Custom software, app development, web development and digital solutions built around how Australian businesses work.</p>
+      </div>
+      <div class="footer-column">
+        <h2>Services</h2>
+        <ul class="footer-links"><li><a href="index.html#services">App development</a></li><li><a href="index.html#services">Web development</a></li><li><a href="index.html#services">Custom software</a></li><li><a href="index.html#services">CRM solutions</a></li></ul>
+      </div>
+      <div class="footer-column">
+        <h2>Company</h2>
+        <ul class="footer-links"><li><a href="index.html#about">About</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#process">Process</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© 2026 Media Clock. All rights reserved.</span>
+      <div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    </div>
+  </footer>
+</body>
+</html>
