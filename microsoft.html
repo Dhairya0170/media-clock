@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Microsoft business solutions and consulting from Media Clock.">
+<title>Microsoft Solutions & Consulting | Media Clock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#192B33;--orange:#F15A26;--ink:#192B33;--muted:#4c5c6d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.7 'DM Sans',sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit}.shell{width:min(1204px,calc(100% - 140px));margin:0 auto}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em}.accent{color:var(--orange)}
+/* Completely rebuilt hero */
+.microsoft-hero{position:relative;isolation:isolate;min-height:756px;min-height:100svh;background:var(--navy);color:white;display:flex;align-items:center;overflow:hidden}
+.microsoft-hero-bg{position:absolute;inset:0;z-index:-1;background-color:var(--navy);background-image:url('assets/microsoft/hero-background.jpg');background-position:center;background-size:cover;background-repeat:no-repeat}
+
+.hero-layout{width:min(1180px,calc(100% - 40px));max-width:1180px;margin:0 auto;padding:105px 0 72px}.hero-text{width:100%;max-width:580px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--orange);font-size:13px;font-weight:800;letter-spacing:.065em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;background:var(--orange);flex:none}
+.microsoft-hero h1{font-size:clamp(42px,3.7vw,54px);line-height:1.075;font-weight:800;margin:26px 0 23px;letter-spacing:-.05em}
+.hero-description{font-size:17px;line-height:1.6;color:#cdd8dd;max-width:520px}
+.hero-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:26px;margin-top:35px}.primary-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 22px;min-height:46px;background:var(--orange);border-radius:999px;color:#fff;font-size:14px;font-weight:700;transition:background .2s,transform .2s}.primary-cta:hover{background:#d94a1a;transform:translateY(-2px)}.secondary-cta{display:inline-flex;align-items:center;gap:12px;color:#fff;font-size:14px;font-weight:700}.secondary-cta:hover{color:#ff9a78}.cta-icon{font-size:19px;font-weight:400;line-height:1}
+.hero-services{margin-top:75px;padding-top:17px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:8px;color:#94a9b5;font-size:12px}.hero-services .sep{opacity:.6}
+
+/* Overview: reference-matched split composition */
+.overview{background:#fff;color:var(--ink);min-height:756px;display:flex;align-items:center;overflow:hidden}
+.overview-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(38px,5vw,70px);align-items:center;padding:95px 0 105px}
+.overview-copy{min-width:0}.overview .eyebrow{margin-bottom:22px}.overview h2{font-size:clamp(35px,3.38vw,47px);font-weight:800;line-height:1.1;letter-spacing:-.045em;max-width:590px}.overview h2 .accent{display:block;white-space:nowrap}.overview-lead{font-size:17px;line-height:1.56;color:#435365;margin-top:23px;max-width:545px}
+.overview-benefits{margin-top:49px;border-top:1px solid #dfe4e7;max-width:550px}.overview-benefit{display:flex;align-items:center;gap:14px;padding:17px 0;border-bottom:1px solid #dfe4e7}.overview-benefit .num{color:var(--orange);font:700 20px/1.3 Manrope,sans-serif;white-space:nowrap}.overview-benefit h3{font-size:19px;line-height:1.35;font-weight:700;letter-spacing:-.035em}
+.overview-art{min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center}.overview-art{position:relative;min-height:420px}.overview-art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}.overview-image-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;min-height:420px;aspect-ratio:1.1;background:#f3f6f7;border:1px dashed #c9d3d8;border-radius:16px;color:#63747c;font-size:15px;text-align:center;padding:24px}.overview-image-placeholder small{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:1000px){.shell{width:calc(100% - 64px)}.hero-layout{width:calc(100% - 48px);padding-left:0;padding-right:0}.hero-text{width:100%;max-width:580px}.overview-layout{gap:30px}.overview h2{font-size:clamp(32px,3.8vw,43px)}.overview h2 .accent{white-space:normal}}
+@media(max-width:700px){.shell{width:calc(100% - 36px)}.microsoft-hero{min-height:720px}.hero-layout{width:calc(100% - 36px);padding:95px 0 65px}.hero-text{width:100%}.microsoft-hero h1{font-size:clamp(39px,10vw,53px)}.hero-description{font-size:16px}.hero-services{margin-top:65px}.overview{min-height:0}.overview-layout{grid-template-columns:1fr;padding:75px 0 85px;gap:35px}.overview h2{font-size:clamp(33px,8.5vw,45px)}.overview-lead{font-size:16px}.overview-benefits{margin-top:34px}.overview-benefit h3{font-size:17px}.overview-art{max-width:640px;margin:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Section 03: Why Microsoft */
+.why-microsoft{background:#192B33;color:#fff;padding:120px 0 125px}
+.why-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(55px,7vw,105px);align-items:start}
+.why-intro .eyebrow{margin-bottom:27px}.why-intro h2{font-size:clamp(40px,4.1vw,58px);font-weight:800;line-height:1.07;max-width:470px}
+.why-intro h2 .accent{display:block}.why-rule{display:block;width:84px;height:4px;background:var(--orange);margin-top:37px}
+.why-list{border-top:1px solid rgba(255,255,255,.13);position:relative}
+.why-list:before{content:"";position:absolute;top:-2px;left:0;width:54px;height:4px;background:var(--orange)}
+.why-item{display:grid;grid-template-columns:72px minmax(0,1.2fr) minmax(0,.9fr);gap:22px;align-items:center;padding:35px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.why-number{color:var(--orange);font:800 clamp(35px,3.4vw,46px)/1 Manrope,sans-serif;letter-spacing:-.05em}
+.why-item h3{font-size:clamp(19px,1.65vw,24px);font-weight:700;line-height:1.25;letter-spacing:-.035em}
+.why-item p{font-size:16px;line-height:1.55;color:#bdcbd1}
+@media(max-width:1000px){.why-layout{grid-template-columns:1fr;gap:52px}.why-intro h2{max-width:620px}.why-item{grid-template-columns:65px minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.why-microsoft{padding:80px 0 90px}.why-layout{gap:40px}.why-intro h2{font-size:clamp(38px,9vw,52px)}.why-rule{margin-top:27px}.why-item{grid-template-columns:55px minmax(0,1fr);gap:8px 15px;padding:26px 0}.why-item p{grid-column:2;font-size:15px}.why-number{font-size:34px}.why-item h3{font-size:20px}}
+
+/* Section 04: Microsoft services */
+.ms-services{background:#fff;color:var(--ink);padding:112px 0 120px}
+.ms-services-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(45px,5.2vw,76px);align-items:start}
+.ms-services .eyebrow{margin-bottom:22px}.ms-services h2{font-size:clamp(36px,3.4vw,49px);line-height:1.1;font-weight:800;max-width:660px}.ms-services h2 .accent{display:block}
+.ms-services-lead{margin-top:21px;color:#46576a;font-size:17px;line-height:1.58;max-width:610px}
+.ms-service-list{margin-top:35px;border-top:1px solid #dfe4e8}
+.ms-service{position:relative;border-bottom:1px solid #dfe4e8;transition:background .3s ease}
+.ms-service:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--orange);opacity:0;transition:opacity .3s}
+.ms-service.active{background:#f7f9fa}.ms-service.active:before{opacity:1}
+.ms-service-button{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;align-items:center;gap:15px;width:100%;padding:17px 18px 17px 0;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.ms-service.active .ms-service-button{padding-left:18px}
+.ms-service-no{font:700 19px/1.2 Manrope,sans-serif;color:var(--orange)}.ms-service-title{font:700 clamp(17px,1.5vw,21px)/1.25 Manrope,sans-serif;letter-spacing:-.035em}
+.ms-service-arrow{color:#94a7b4;font-size:22px;line-height:1}.ms-service.active .ms-service-arrow{color:var(--orange)}
+.ms-service-detail{display:none;padding:0 42px 18px 67px;color:#47596b;font-size:15px;line-height:1.5}.ms-service.active .ms-service-detail{display:block}
+.ms-services-visual{position:sticky;top:35px;aspect-ratio:1/1;min-height:420px;border-radius:15px;overflow:hidden;background:#eef2f4;border-top:7px solid var(--orange)}
+.ms-visual{position:absolute;inset:0;display:none}.ms-visual.active{display:block}
+.ms-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ms-image-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;color:#627781;background:#f0f4f6}
+.ms-image-placeholder span{font-size:15px;font-weight:700}.ms-image-placeholder small{font-size:12px;overflow-wrap:anywhere}
+.ms-service-button:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+@media(max-width:900px){.ms-services-grid{grid-template-columns:1fr;gap:40px}.ms-services-visual{position:relative;top:auto;max-width:680px;width:100%;margin:0 auto}}
+@media(max-width:600px){.ms-services{padding:80px 0 90px}.ms-services h2{font-size:clamp(35px,8.5vw,45px)}.ms-services-lead{font-size:16px}.ms-service-button{grid-template-columns:30px minmax(0,1fr) 20px;gap:10px;padding:17px 10px 17px 0}.ms-service.active .ms-service-button{padding-left:10px}.ms-service-title{font-size:17px}.ms-service-detail{padding:0 24px 18px 50px}.ms-services-visual{min-height:0;aspect-ratio:1/1}}
+
+/* Section 04 refined layout and motion, scoped to this section */
+.ms-services-refined{padding:112px 0 125px;overflow:hidden}
+.ms-refined-head{max-width:900px;margin:0 0 54px}.ms-refined-head .eyebrow{margin-bottom:20px}
+.ms-services-refined .ms-refined-head h2{font-size:clamp(39px,4vw,57px);line-height:1.07;letter-spacing:-.047em;max-width:900px}
+.ms-refined-head p{margin-top:21px;max-width:680px;color:#566572;font-size:17px;line-height:1.6}
+.ms-refined-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(44px,6vw,86px);align-items:start}
+.ms-refined-list{border-top:1px solid #dce3e6}
+.ms-refined-item{position:relative;border-bottom:1px solid #dce3e6;transition:background .3s ease}
+.ms-refined-item:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ms-refined-item.active{background:#f7f9fa}.ms-refined-item.active:before{transform:scaleY(1)}
+.ms-refined-trigger{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) 26px;gap:15px;align-items:center;padding:20px 17px 20px 12px;background:transparent;border:0;color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.ms-refined-number{color:var(--orange);font:700 18px/1.2 Manrope,sans-serif}
+.ms-refined-name{font:700 clamp(18px,1.6vw,22px)/1.25 Manrope,sans-serif;letter-spacing:-.035em}
+.ms-refined-arrow{color:#94a7b4;font-size:22px;line-height:1;transition:transform .3s ease,color .3s ease}
+.ms-refined-item.active .ms-refined-arrow{color:var(--orange);transform:rotate(45deg)}
+.ms-refined-detail{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1),opacity .32s ease}
+.ms-refined-item.active .ms-refined-detail{grid-template-rows:1fr;opacity:1}
+.ms-refined-detail-inner{overflow:hidden}.ms-refined-detail p{padding:0 45px 22px 61px;font-size:16px;line-height:1.55;color:#526472}
+.ms-refined-visual{position:sticky;top:30px;aspect-ratio:1/1.05;min-height:420px;border-radius:18px;background:#e9eef1;overflow:hidden;isolation:isolate}
+.ms-refined-visual:before{content:"";position:absolute;z-index:5;top:0;left:0;right:0;height:5px;background:var(--orange)}
+.ms-refined-panel{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.035);transition:opacity .5s ease,transform .75s cubic-bezier(.2,.8,.2,1),visibility 0s linear .5s}
+.ms-refined-panel.active{opacity:1;visibility:visible;transform:scale(1);transition-delay:0s}
+.ms-refined-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ms-refined-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:25px;text-align:center;background:#edf2f4;color:#536b78}
+.ms-refined-placeholder span{font:700 23px/1.3 Manrope,sans-serif}.ms-refined-placeholder small{font-size:12px;overflow-wrap:anywhere}
+.ms-visual-caption{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 23px;background:rgba(25,43,51,.92);color:white}
+.ms-caption-label{font-size:11px;font-weight:700;letter-spacing:.12em}.ms-caption-count{font-size:13px;color:#aebfc6}.ms-caption-count b{color:var(--orange);font-weight:800}
+.ms-refined-trigger:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+@media(max-width:900px){.ms-refined-grid{grid-template-columns:1fr;gap:34px}.ms-refined-visual{position:relative;top:auto;max-width:680px;width:100%;margin:0 auto}.ms-refined-head{margin-bottom:40px}}
+@media(max-width:600px){.ms-services-refined{padding:80px 0 90px}.ms-services-refined .ms-refined-head h2{font-size:clamp(35px,8.5vw,45px)}.ms-refined-head p{font-size:16px}.ms-refined-trigger{grid-template-columns:30px minmax(0,1fr) 22px;gap:10px;padding:19px 12px 19px 9px}.ms-refined-name{font-size:17px}.ms-refined-detail p{padding:0 22px 20px 49px;font-size:15px}.ms-refined-visual{min-height:0;aspect-ratio:1/1}.ms-refined-placeholder span{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.ms-refined-panel,.ms-refined-detail,.ms-refined-arrow,.ms-refined-item:before{transition:none!important}}
+
+/* Image bottom aligns exactly with the sixth service divider. */
+.ms-services-refined .ms-refined-visual{aspect-ratio:auto;min-height:0;height:100%;align-self:start}
+.ms-services-refined .ms-refined-grid{align-items:start}
+@media(max-width:900px){.ms-services-refined .ms-refined-visual{height:auto!important;aspect-ratio:1/1;min-height:0}}
+/* Section 05: Microsoft ecosystem */
+.microsoft-ecosystem{background:#192B33;color:#fff;padding:115px 0 125px;overflow:hidden}
+.ecosystem-header{display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:end;margin-bottom:58px}
+.microsoft-ecosystem .eyebrow{margin-bottom:23px}
+.ecosystem-header h2{font-size:clamp(42px,4.6vw,66px);line-height:1.07;letter-spacing:-.05em;max-width:680px}
+.ecosystem-header p{max-width:420px;margin:0 0 7px auto;color:#b1c0c7;font-size:18px;line-height:1.65}
+.ecosystem-accordion{border-top:1px solid rgba(255,255,255,.2)}
+.ecosystem-row{position:relative;border-bottom:1px solid rgba(255,255,255,.2)}
+.ecosystem-row:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange);transform:scaleY(0);transform-origin:top;transition:transform .4s ease}
+.ecosystem-row.active:before{transform:scaleY(1)}
+.ecosystem-trigger{display:grid;grid-template-columns:70px minmax(0,1fr) 50px;gap:26px;align-items:center;width:100%;padding:29px 26px 29px 12px;border:0;background:transparent;color:white;text-align:left;cursor:pointer}
+.ecosystem-index{font:700 16px Manrope,sans-serif;color:var(--orange)}
+.ecosystem-name{font:700 clamp(26px,3vw,39px)/1.2 Manrope,sans-serif;letter-spacing:-.04em}
+.ecosystem-plus{width:40px;height:40px;border:1px solid rgba(255,255,255,.24);border-radius:50%;display:grid;place-items:center;font:400 25px/1 'DM Sans',sans-serif;color:#b9c8ce;transition:transform .4s ease,background .3s ease}
+.ecosystem-row.active .ecosystem-plus{transform:rotate(45deg);background:var(--orange);border-color:var(--orange);color:white}
+.ecosystem-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.ecosystem-row.active .ecosystem-answer{grid-template-rows:1fr;opacity:1}
+.ecosystem-answer-inner{overflow:hidden}.ecosystem-answer-inner p{max-width:660px;margin:0 70px 30px 108px;color:#b1c0c7;font-size:17px;line-height:1.65}
+.ecosystem-trigger:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+@media(max-width:900px){.ecosystem-header{grid-template-columns:1fr;gap:24px}.ecosystem-header p{margin:0;max-width:650px}}
+@media(max-width:600px){.microsoft-ecosystem{padding:82px 0 90px}.ecosystem-header{margin-bottom:36px}.ecosystem-header h2{font-size:clamp(38px,9vw,52px)}.ecosystem-header p{font-size:16px}.ecosystem-trigger{grid-template-columns:36px minmax(0,1fr) 34px;gap:12px;padding:25px 6px}.ecosystem-name{font-size:24px}.ecosystem-plus{width:32px;height:32px;font-size:21px}.ecosystem-answer-inner p{margin:0 15px 24px 48px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ecosystem-answer,.ecosystem-plus,.ecosystem-row:before{transition:none!important}}
+
+/* Section 06: Business solutions */
+.business-solutions{padding:118px 0 128px;background:#fff;color:var(--ink)}
+.business-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(55px,7vw,105px);align-items:start}
+.business-intro{position:sticky;top:80px}.business-intro .eyebrow{margin-bottom:27px}
+.business-intro h2{font-size:clamp(42px,4.1vw,58px);line-height:1.07;font-weight:800;max-width:490px}
+.business-intro h2 .accent{display:block}.business-intro p{margin-top:28px;max-width:440px;color:#566673;font-size:18px;line-height:1.65}
+.business-list{border-top:1px solid #dce3e6}.business-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:20px;padding:30px 0;border-bottom:1px solid #dce3e6;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.business-number{font:700 16px/1.5 Manrope,sans-serif;color:var(--orange)}.business-row h3{font-size:clamp(22px,2vw,29px);line-height:1.2;font-weight:700;transition:color .3s ease,transform .3s ease}.business-row p{margin-top:11px;color:#63727d;font-size:16px;line-height:1.65;max-width:510px}
+@media(hover:hover) and (pointer:fine){.business-row:hover h3{color:var(--orange);transform:translateX(6px)}}
+.business-row.will-reveal{opacity:0;transform:translateY(22px)}.business-row.will-reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.business-layout{grid-template-columns:1fr;gap:45px}.business-intro{position:static}.business-intro h2{max-width:690px}.business-intro p{max-width:620px}}
+@media(max-width:600px){.business-solutions{padding:82px 0 92px}.business-intro h2{font-size:clamp(38px,9vw,52px)}.business-intro p{font-size:16px}.business-row{grid-template-columns:38px 1fr;gap:12px;padding:25px 0}.business-row h3{font-size:22px}.business-row p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.business-row{transition:none!important}.business-row.will-reveal{opacity:1;transform:none}}
+.ms-services-refined .ms-azure-navy{color:#192B33}
+
+/* Business Solutions now Section 05 on navy */
+.business-solutions{background:#192B33;color:#fff}
+.business-intro p,.business-row p{color:#b6c5cc}
+.business-list{border-top-color:rgba(255,255,255,.18)}
+.business-row{border-bottom-color:rgba(255,255,255,.18)}
+.business-row h3{color:#fff}
+@media(hover:hover) and (pointer:fine){.business-row:hover h3{color:var(--orange)}}
+
+/* Section 06: Implementation process */
+.microsoft-process{background:#fff;color:var(--ink);padding:118px 0 128px;overflow:hidden}
+.process-head{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:end}
+.microsoft-process .eyebrow{margin-bottom:23px}
+.process-head h2{font-size:clamp(42px,4.6vw,64px);line-height:1.07;letter-spacing:-.05em;max-width:710px}
+.process-head p{margin:0 0 8px auto;max-width:445px;font-size:18px;line-height:1.65;color:#5b6a75}
+.process-steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:95px;padding-top:34px}
+.process-track{position:absolute;left:0;right:0;top:0;height:3px;background:#e0e7ea;border-radius:4px}
+.process-track-fill{height:100%;width:0;background:var(--orange);border-radius:4px}
+.process-step{position:relative;padding:44px 22px 10px;border-right:1px solid #e0e7ea;opacity:.45;transition:opacity .4s ease}
+.process-step:first-of-type{padding-left:0}.process-step:last-of-type{border-right:0;padding-right:0}
+.process-step:before{content:"";position:absolute;top:-42px;left:50%;width:17px;height:17px;border:2px solid #c5d0d6;border-radius:50%;background:white;transform:translateX(-50%);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.process-step.active{opacity:1}.process-step.active:before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 6px rgba(241,90,38,.12)}
+.process-index{font:700 14px/1.4 Manrope,sans-serif;color:var(--orange)}.process-step h3{margin-top:12px;font-size:clamp(21px,1.9vw,27px);line-height:1.2}.process-step p{margin-top:12px;font-size:15px;line-height:1.6;color:#667681}
+@media(max-width:950px){.process-head{grid-template-columns:1fr;gap:24px}.process-head p{margin:0;max-width:640px}.process-steps{margin-top:75px}}
+@media(max-width:700px){.microsoft-process{padding:82px 0 95px}.process-head h2{font-size:clamp(38px,9vw,52px)}.process-head p{font-size:16px}.process-steps{display:block;margin-top:48px;padding:0 0 0 28px}.process-track{left:7px;right:auto;top:0;bottom:0;width:3px;height:auto}.process-track-fill{width:100%;height:0}.process-step{padding:0 0 31px 25px;border:0}.process-step:first-of-type{padding-left:25px}.process-step:last-of-type{padding-right:0;padding-bottom:0}.process-step:before{top:4px;left:-28px;transform:translateX(-50%)}.process-step h3{font-size:23px}.process-step p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.process-step,.process-step:before{transition:none!important}}
+
+/* Section 07: Business outcomes */
+.ms-outcomes{padding:118px 0 128px;background:#192B33;color:#fff;overflow:hidden}
+.ms-outcomes-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(45px,7vw,100px);align-items:end;margin-bottom:66px}
+.ms-outcomes .eyebrow{margin-bottom:25px}
+.ms-outcomes h2{font-size:clamp(43px,4.8vw,67px);line-height:1.07;font-weight:800;letter-spacing:-.05em;max-width:760px}
+.ms-outcomes h2 .accent{display:block}
+.ms-outcomes-intro{margin:0 0 8px auto;max-width:440px;color:#b4c3c9;font-size:18px;line-height:1.7}
+.ms-outcomes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18)}
+.ms-outcome{position:relative;min-height:242px;padding:38px 42px 42px 0;border-bottom:1px solid rgba(255,255,255,.18);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
+.ms-outcome:nth-child(even){padding-left:45px;border-left:1px solid rgba(255,255,255,.18)}
+.ms-outcome:after{content:"";position:absolute;left:0;bottom:-1px;width:0;height:2px;background:var(--orange);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.ms-outcome:nth-child(even):after{left:45px}
+@media(hover:hover) and (pointer:fine){.ms-outcome:hover:after{width:calc(100% - 45px)}}
+.ms-outcome-index{display:block;color:var(--orange);font:700 15px/1.4 Manrope,sans-serif;margin-bottom:21px}
+.ms-outcome h3{font-size:clamp(27px,2.55vw,36px);line-height:1.18;letter-spacing:-.04em}
+.ms-outcome p{margin-top:16px;max-width:450px;color:#b3c2c8;font-size:17px;line-height:1.65}
+.ms-outcome.will-reveal{opacity:0;transform:translateY(26px)}.ms-outcome.will-reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.ms-outcomes-head{grid-template-columns:1fr;gap:22px}.ms-outcomes-intro{margin:0;max-width:650px}}
+@media(max-width:650px){.ms-outcomes{padding:82px 0 94px}.ms-outcomes h2{font-size:clamp(39px,9vw,53px)}.ms-outcomes-intro{font-size:16px}.ms-outcomes-head{margin-bottom:45px}.ms-outcomes-grid{grid-template-columns:1fr}.ms-outcome,.ms-outcome:nth-child(even){min-height:0;padding:29px 0 34px;border-left:0}.ms-outcome:nth-child(even):after{left:0}.ms-outcome h3{font-size:28px}.ms-outcome p{font-size:16px}.ms-outcome-index{margin-bottom:15px}}
+@media(prefers-reduced-motion:reduce){.ms-outcome{transition:none!important}.ms-outcome.will-reveal{opacity:1;transform:none}}
+
+/* Section 08: Why Media Clock */
+.mc-why{padding:116px 0 126px;background:#fff;color:var(--ink)}
+.mc-why-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(50px,7vw,96px);align-items:center}
+.mc-why .eyebrow{margin-bottom:22px}.mc-why h2{font-size:clamp(40px,4.2vw,60px);line-height:1.07;max-width:660px}.mc-why h2 .accent{display:block}
+.mc-why-lead{margin:23px 0 34px;color:#5b6a75;font-size:18px;line-height:1.65;max-width:620px}
+.mc-why-point{display:grid;grid-template-columns:38px 1fr;gap:15px;padding:20px 0;border-top:1px solid #dce3e6}.mc-why-point:last-child{border-bottom:1px solid #dce3e6}
+.mc-why-point>span{color:var(--orange);font-weight:700}.mc-why-point h3{font-size:21px;line-height:1.3}.mc-why-point p{margin-top:7px;color:#5f6f7b;font-size:15px;line-height:1.55}
+.mc-why-media{position:relative;aspect-ratio:4/5;max-height:660px;background:#f0f4f6;border-radius:18px;overflow:hidden}
+.mc-why-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:25px;text-align:center;color:#627781;border:1px dashed #c9d3d8;border-radius:18px}.mc-why-placeholder small{font-size:12px;overflow-wrap:anywhere}
+.mc-why-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Section 09: FAQ */
+.ms-faq{padding:118px 0 128px;background:#192B33;color:#fff}
+.ms-faq-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(55px,7vw,105px);align-items:start}
+.ms-faq-intro{position:sticky;top:90px}.ms-faq .eyebrow{margin-bottom:24px}.ms-faq h2{font-size:clamp(42px,4.4vw,62px);line-height:1.07}.ms-faq h2 .accent{display:block}.ms-faq-intro p{margin-top:24px;color:#b4c3c9;font-size:17px;line-height:1.65}
+.ms-faq-list{border-top:1px solid rgba(255,255,255,.18)}.ms-faq-item{border-bottom:1px solid rgba(255,255,255,.18)}
+.ms-faq-question{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:14px;align-items:start;width:100%;padding:25px 8px 25px 0;border:0;background:transparent;color:white;text-align:left;cursor:pointer}
+.ms-faq-number{color:var(--orange);font-size:14px;font-weight:700;padding-top:4px}.ms-faq-question strong{font:700 clamp(19px,1.65vw,24px)/1.3 Manrope,sans-serif;letter-spacing:-.035em}.ms-faq-toggle{font-size:25px;line-height:1;color:#aebdc4;transition:transform .35s ease,color .35s ease}.ms-faq-item.active .ms-faq-toggle{transform:rotate(45deg);color:var(--orange)}
+.ms-faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .35s ease}.ms-faq-item.active .ms-faq-answer{grid-template-rows:1fr;opacity:1}.ms-faq-answer-inner{overflow:hidden}.ms-faq-answer p{padding:0 40px 24px 48px;color:#b4c3c9;font-size:16px;line-height:1.65}
+.ms-faq-question:focus-visible{outline:2px solid var(--orange)}
+/* Section 10: Consultation */
+.ms-contact{padding:118px 0 125px;background:#fff;color:var(--ink)}.ms-contact-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(55px,7vw,100px);align-items:center}
+.ms-contact .eyebrow{margin-bottom:22px}.ms-contact h2{font-size:clamp(42px,4.4vw,62px);line-height:1.07}.ms-contact h2 .accent{display:block}.ms-contact-lead{margin-top:24px;max-width:550px;color:#5d6c78;font-size:18px;line-height:1.65}
+.ms-contact-benefits{margin-top:37px;border-top:1px solid #dce3e6}.ms-contact-benefit{display:flex;gap:17px;padding:17px 0;border-bottom:1px solid #dce3e6;font:700 18px/1.4 Manrope,sans-serif}.ms-contact-benefit span{color:var(--orange);font-size:15px}
+.ms-contact-form-wrap{position:relative;padding:35px 30px 30px;background:#f8fafb;border:1px solid #dce3e6;border-radius:16px;overflow:hidden}.ms-contact-form-wrap:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--orange)}
+.ms-contact-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ms-form-field{display:grid;gap:7px}.ms-form-full{grid-column:1/-1}.ms-form-field label{font-size:14px;font-weight:700}.ms-form-field input,.ms-form-field select,.ms-form-field textarea{width:100%;border:1px solid #d2dce1;border-radius:8px;background:white;color:var(--ink);font:16px 'DM Sans',sans-serif;padding:12px 13px}.ms-form-field textarea{min-height:112px;resize:vertical}.ms-form-field :focus{outline:2px solid rgba(241,90,38,.35);border-color:var(--orange)}
+.ms-submit{grid-column:1/-1;min-height:50px;border:0;border-radius:9px;background:var(--orange);color:#fff;font:700 16px 'DM Sans',sans-serif;cursor:pointer}.ms-submit:hover{background:#d94a1a}.ms-form-note{grid-column:1/-1;color:#687884;font-size:12px;line-height:1.5}.ms-form-status{grid-column:1/-1;font-size:14px;color:#526472}
+/* Footer */
+.ms-footer{background:#192B33;color:#fff;padding:72px 0 25px}.ms-footer-grid{display:grid;grid-template-columns:1.35fr .8fr 1fr;gap:clamp(35px,6vw,90px)}.ms-footer-brand{font:800 28px/1.2 Manrope,sans-serif;letter-spacing:-.04em}.ms-footer-about{max-width:380px;margin-top:22px;color:#a5b9c2;font-size:15px;line-height:1.7}.ms-footer-contact{display:grid;gap:6px;margin-top:18px}.ms-footer-contact a{font-size:15px;font-weight:600}.ms-footer h3{font-size:17px;margin-bottom:20px}.ms-footer-links{display:grid;gap:9px}.ms-footer-links a{color:#a5b9c2;font-size:14px}.ms-footer a:hover{color:var(--orange)}.ms-footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.13);margin-top:64px;padding-top:20px;color:#829da9;font-size:13px}
+@media(max-width:900px){.mc-why-layout,.ms-faq-layout,.ms-contact-layout{grid-template-columns:1fr}.mc-why-media{width:min(100%,640px);aspect-ratio:4/3}.ms-faq-intro{position:static}.ms-footer-grid{grid-template-columns:1fr 1fr}.ms-footer-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.mc-why,.ms-faq,.ms-contact{padding:82px 0 92px}.mc-why h2,.ms-faq h2,.ms-contact h2{font-size:clamp(38px,9vw,52px)}.mc-why-lead,.ms-contact-lead{font-size:16px}.mc-why-point h3{font-size:19px}.ms-faq-question{grid-template-columns:28px 1fr 24px;gap:10px}.ms-faq-question strong{font-size:19px}.ms-faq-answer p{padding:0 15px 22px 38px;font-size:15px}.ms-contact-form-wrap{padding:28px 19px 22px}.ms-contact-form{grid-template-columns:1fr}.ms-form-full,.ms-submit,.ms-form-note,.ms-form-status{grid-column:1}.ms-footer{padding:58px 0 23px}.ms-footer-grid{grid-template-columns:1fr;gap:35px}.ms-footer-grid>div:first-child{grid-column:auto}.ms-footer-bottom{flex-direction:column;margin-top:45px}}
+@media(prefers-reduced-motion:reduce){.ms-faq-answer,.ms-faq-toggle{transition:none!important}}
+
+/* Hero typography and placement matched to supplied composition; visuals unchanged. */
+@media (min-width:1001px){
+  .microsoft-hero{min-height:756px;min-height:100svh;}
+  .microsoft-hero .hero-layout{width:calc(100% - 168px);max-width:1200px;padding:0;margin:0 auto;}
+  .microsoft-hero .hero-text{width:100%;max-width:545px;}
+  .microsoft-hero .eyebrow{font-size:14px;line-height:1.4;letter-spacing:.02em;font-weight:700;}
+  .microsoft-hero h1{font-size:clamp(50px,4.47vw,60px);line-height:1.065;letter-spacing:-.05em;font-weight:800;margin:27px 0 22px;}
+  .microsoft-hero .hero-description{max-width:530px;font-size:17px;line-height:1.7;}
+  .microsoft-hero .hero-buttons{margin-top:33px;gap:26px;}
+  .microsoft-hero .primary-cta{min-height:48px;padding:12px 24px;font-size:14px;}
+  .microsoft-hero .hero-services{margin-top:33px;padding-top:16px;font-size:13px;gap:7px;}
+}
+@media (min-width:701px) and (max-width:1000px){
+  .microsoft-hero .hero-layout{width:calc(100% - 96px);padding:80px 0;}
+  .microsoft-hero h1{font-size:clamp(46px,5.8vw,58px);}
+  .microsoft-hero .hero-services{margin-top:38px;}
+}
+@media (max-width:700px){
+  .microsoft-hero .hero-layout{padding:85px 0 70px;}
+  .microsoft-hero h1{margin:24px 0 22px;line-height:1.09;}
+  .microsoft-hero .hero-buttons{margin-top:30px;gap:20px;}
+  .microsoft-hero .hero-services{margin-top:38px;}
+}
+</style></head><body><main>
+<section class="microsoft-hero" id="top" aria-labelledby="hero-title">
+<div class="microsoft-hero-bg" aria-hidden="true"></div>
+<div class="shell hero-layout"><div class="hero-text">
+<div class="eyebrow">Microsoft Solutions &amp; Consulting</div>
+<h1 id="hero-title">Make Microsoft<br>work harder<br><span class="accent">for your business.</span></h1>
+<p class="hero-description">Connect your people, automate everyday workflows, and build smarter business systems with Microsoft solutions tailored to your operations.</p>
+<div class="hero-buttons"><a class="primary-cta" href="index.html#contact">Book a Free Consultation <span class="cta-icon" aria-hidden="true">↗</span></a><a class="secondary-cta" href="#overview">Explore Our Services <span class="cta-icon" aria-hidden="true">↓</span></a></div>
+<div class="hero-services"><span>Microsoft 365</span><span class="sep">·</span><span>Power Apps</span><span class="sep">·</span><span>Power Automate</span><span class="sep">·</span><span>Power BI</span><span class="sep">·</span><span>Dynamics 365</span><span class="sep">·</span><span>Azure</span></div>
+</div></div>
+</section>
+<section class="overview" id="overview" aria-labelledby="overview-title"><div class="shell overview-layout">
+<div class="overview-copy"><div class="eyebrow">02 / Overview</div>
+<h2 id="overview-title">Your Microsoft tools.<span class="accent">One connected business.</span></h2>
+<p class="overview-lead">Most teams only use a fraction of what their Microsoft stack can do. We connect your apps, data, and workflows into one unified system built around how your business actually operates.</p>
+<div class="overview-benefits"><div class="overview-benefit"><span class="num">01 /</span><h3>Unified Workspace</h3></div><div class="overview-benefit"><span class="num">02 /</span><h3>Automated Workflows</h3></div><div class="overview-benefit"><span class="num">03 /</span><h3>Real-Time Reporting</h3></div></div>
+</div><div class="overview-art"><div class="overview-image-placeholder"><span>Image placeholder</span><small>assets/microsoft/overview.png</small></div><img src="assets/microsoft/overview.png" alt="Microsoft solutions connected across business systems" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div>
+</div></section>
+
+<section class="why-microsoft" id="why-microsoft" aria-labelledby="why-microsoft-title">
+  <div class="shell why-layout">
+    <div class="why-intro">
+      <div class="eyebrow">03 / Why Microsoft?</div>
+      <h2 id="why-microsoft-title">More value<br>from the tools<br><span class="accent">you already use.</span></h2>
+      <span class="why-rule" aria-hidden="true"></span>
+    </div>
+    <div class="why-list">
+      <article class="why-item"><span class="why-number">01</span><h3>Connected Ecosystem</h3><p>Bring Microsoft apps, teams and data together.</p></article>
+      <article class="why-item"><span class="why-number">02</span><h3>Better Productivity</h3><p>Simplify everyday work and collaboration.</p></article>
+      <article class="why-item"><span class="why-number">03</span><h3>Intelligent Automation</h3><p>Reduce repetitive tasks with Power Automate.</p></article>
+      <article class="why-item"><span class="why-number">04</span><h3>Scalable Infrastructure</h3><p>Grow securely with Microsoft Azure.</p></article>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="ms-services-title" class="ms-services ms-services-refined" id="services"><div class="shell">
+<div class="ms-refined-head"><div class="eyebrow">04 / Our Microsoft Services</div><h2 id="ms-services-title">The right Microsoft solution<br/><span class="accent">for every business challenge.</span></h2><p>From everyday productivity to custom applications and cloud infrastructure, we help you get more from the Microsoft ecosystem.</p></div>
+<div class="ms-refined-grid"><div aria-label="Microsoft services" class="ms-refined-list" role="group"><article class="ms-refined-item active" data-ms-service="0"><button aria-controls="ms-detail-0" aria-expanded="true" class="ms-refined-trigger" type="button"><span class="ms-refined-number">01</span><span class="ms-refined-name">Microsoft 365 Implementation</span><span aria-hidden="true" class="ms-refined-arrow">↗</span></button><div class="ms-refined-detail" id="ms-detail-0"><div class="ms-refined-detail-inner"><p>Configure Teams, SharePoint, Outlook and OneDrive for connected collaboration.</p></div></div></article><article class="ms-refined-item" data-ms-service="1"><button aria-controls="ms-detail-1" aria-expanded="false" class="ms-refined-trigger" type="button"><span class="ms-refined-number">02</span><span class="ms-refined-name">Power Apps Development</span><span aria-hidden="true" class="ms-refined-arrow">↗</span></button><div class="ms-refined-detail" id="ms-detail-1"><div class="ms-refined-detail-inner"><p>Build custom business applications tailored to your workflows.</p></div></div></article><article class="ms-refined-item" data-ms-service="2"><button aria-controls="ms-detail-2" aria-expanded="false" class="ms-refined-trigger" type="button"><span class="ms-refined-number">03</span><span class="ms-refined-name">Power Automate</span><span aria-hidden="true" class="ms-refined-arrow">↗</span></button><div class="ms-refined-detail" id="ms-detail-2"><div class="ms-refined-detail-inner"><p>Automate approvals, notifications and repetitive processes.</p></div></div></article><article class="ms-refined-item" data-ms-service="3"><button aria-controls="ms-detail-3" aria-expanded="false" class="ms-refined-trigger" type="button"><span class="ms-refined-number">04</span><span class="ms-refined-name">Power BI Solutions</span><span aria-hidden="true" class="ms-refined-arrow">↗</span></button><div class="ms-refined-detail" id="ms-detail-3"><div class="ms-refined-detail-inner"><p>Turn business data into interactive dashboards and reports.</p></div></div></article><article class="ms-refined-item" data-ms-service="4"><button aria-controls="ms-detail-4" aria-expanded="false" class="ms-refined-trigger" type="button"><span class="ms-refined-number">05</span><span class="ms-refined-name ms-azure-navy">Microsoft Azure Services</span><span aria-hidden="true" class="ms-refined-arrow">↗</span></button><div class="ms-refined-detail" id="ms-detail-4"><div class="ms-refined-detail-inner"><p>Build, integrate and manage scalable cloud solutions.</p></div></div></article></div><div aria-label="Microsoft service images" class="ms-refined-visual"><div aria-hidden="false" class="ms-refined-panel active" data-ms-visual="0"><div class="ms-refined-placeholder"><span>Microsoft 365 Implementation</span><small>assets/microsoft/microsoft-service-1.png</small></div><img alt="Microsoft 365 Implementation" loading="lazy" onerror="this.remove()" onload="this.previousElementSibling.hidden=true" src="assets/microsoft/microsoft-service-1.png"/></div><div aria-hidden="true" class="ms-refined-panel" data-ms-visual="1"><div class="ms-refined-placeholder"><span>Power Apps Development</span><small>assets/microsoft/microsoft-service-2.png</small></div><img alt="Power Apps Development" loading="lazy" onerror="this.remove()" onload="this.previousElementSibling.hidden=true" src="assets/microsoft/microsoft-service-2.png"/></div><div aria-hidden="true" class="ms-refined-panel" data-ms-visual="2"><div class="ms-refined-placeholder"><span>Power Automate</span><small>assets/microsoft/microsoft-service-3.png</small></div><img alt="Power Automate" loading="lazy" onerror="this.remove()" onload="this.previousElementSibling.hidden=true" src="assets/microsoft/microsoft-service-3.png"/></div><div aria-hidden="true" class="ms-refined-panel" data-ms-visual="3"><div class="ms-refined-placeholder"><span>Power BI Solutions</span><small>assets/microsoft/microsoft-service-4.png</small></div><img alt="Power BI Solutions" loading="lazy" onerror="this.remove()" onload="this.previousElementSibling.hidden=true" src="assets/microsoft/microsoft-service-4.png"/></div><div aria-hidden="true" class="ms-refined-panel" data-ms-visual="4"><div class="ms-refined-placeholder"><span>Microsoft Azure Services</span><small>assets/microsoft/microsoft-service-6.png</small></div><img alt="Microsoft Azure Services" loading="lazy" onerror="this.remove()" onload="this.previousElementSibling.hidden=true" src="assets/microsoft/microsoft-service-6.png"/></div></div></div></div></section>
+
+
+<section class="business-solutions" id="business-solutions" aria-labelledby="business-title">
+<div class="shell business-layout">
+<div class="business-intro"><div class="eyebrow">05 / Business Solutions</div><h2 id="business-title">Real business problems.<span class="accent">Smarter Microsoft solutions.</span></h2><p>From managing documents to automating approvals, we build practical solutions that make everyday operations easier.</p></div>
+<div class="business-list">
+<article class="business-row"><span class="business-number">01</span><div><h3>Document Management</h3><p>Organise files, permissions and collaboration with SharePoint and OneDrive.</p></div></article>
+<article class="business-row"><span class="business-number">02</span><div><h3>Workflow Approvals</h3><p>Automate leave requests, purchase approvals and internal processes.</p></div></article>
+<article class="business-row"><span class="business-number">03</span><div><h3>CRM &amp; Customer Management</h3><p>Manage leads, customers and sales activities with Dynamics 365.</p></div></article>
+<article class="business-row"><span class="business-number">04</span><div><h3>Reporting &amp; Analytics</h3><p>Turn scattered data into clear Power BI dashboards.</p></div></article>
+<article class="business-row"><span class="business-number">05</span><div><h3>Custom Business Applications</h3><p>Replace spreadsheets and manual processes with Power Apps.</p></div></article>
+</div></div></section>
+
+<section class="microsoft-process" id="process" aria-labelledby="process-title">
+<div class="shell"><div class="process-head"><div><div class="eyebrow">06 / Our Implementation Process</div><h2 id="process-title">From planning to<br><span class="accent">everyday productivity.</span></h2></div><p>A clear, practical delivery process that connects the right Microsoft tools to the way your team works.</p></div>
+<div class="process-steps" aria-label="Five implementation stages"><div class="process-track" aria-hidden="true"><div class="process-track-fill"></div></div>
+<article class="process-step"><span class="process-index">01</span><h3>Discover</h3><p>Understand your goals, systems and everyday workflows.</p></article>
+<article class="process-step"><span class="process-index">02</span><h3>Plan</h3><p>Define the solution, priorities and rollout roadmap.</p></article>
+<article class="process-step"><span class="process-index">03</span><h3>Configure</h3><p>Set up apps, permissions and business automations.</p></article>
+<article class="process-step"><span class="process-index">04</span><h3>Integrate</h3><p>Connect your data and test end-to-end processes.</p></article>
+<article class="process-step"><span class="process-index">05</span><h3>Support</h3><p>Train your team, refine workflows and improve over time.</p></article>
+</div></div></section>
+
+<section class="ms-outcomes" id="outcomes" aria-labelledby="outcomes-title">
+<div class="shell">
+<div class="ms-outcomes-head"><div><div class="eyebrow">07 / Business Outcomes</div><h2 id="outcomes-title">Less complexity.<span class="accent">More business impact.</span></h2></div><p class="ms-outcomes-intro">Microsoft solutions should do more than connect your tools. They should make everyday work faster, clearer and easier to manage.</p></div>
+<div class="ms-outcomes-grid">
+<article class="ms-outcome"><span class="ms-outcome-index">01 / Outcome</span><h3>Less Manual Work</h3><p>Automate repetitive tasks, approvals and data entry.</p></article>
+<article class="ms-outcome"><span class="ms-outcome-index">02 / Outcome</span><h3>Better Collaboration</h3><p>Keep teams connected through shared tools and information.</p></article>
+<article class="ms-outcome"><span class="ms-outcome-index">03 / Outcome</span><h3>Connected Information</h3><p>Bring business data together across Microsoft applications.</p></article>
+<article class="ms-outcome"><span class="ms-outcome-index">04 / Outcome</span><h3>Smarter Decisions</h3><p>Turn operational data into actionable Power BI insights.</p></article>
+</div></div></section>
+
+<section class="mc-why" id="why-media-clock" aria-labelledby="mc-why-title"><div class="shell mc-why-layout">
+<div><div class="eyebrow">08 / Why Media Clock</div><h2 id="mc-why-title">Microsoft solutions.<span class="accent">Business-first thinking.</span></h2><p class="mc-why-lead">We focus on how your people work, not just which Microsoft products you use.</p>
+<div class="mc-why-point"><span>01</span><div><h3>Practical solutions</h3><p>Start with the problems worth solving, then choose the right tools.</p></div></div>
+<div class="mc-why-point"><span>02</span><div><h3>Connected systems</h3><p>Make Microsoft work alongside the platforms already in your business.</p></div></div>
+<div class="mc-why-point"><span>03</span><div><h3>Tailored configuration</h3><p>Build workflows, applications and reporting around real requirements.</p></div></div>
+<div class="mc-why-point"><span>04</span><div><h3>Support beyond launch</h3><p>Keep refining the solution as your team and processes evolve.</p></div></div>
+</div><div class="mc-why-media"><div class="mc-why-placeholder"><strong>Image placeholder</strong><small>assets/microsoft/why-media-clock.png</small></div><img src="assets/microsoft/why-media-clock.png" alt="Media Clock team collaborating on a Microsoft business solution" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></div>
+</div></section>
+<section class="ms-faq" id="faq" aria-labelledby="ms-faq-title"><div class="shell ms-faq-layout"><div class="ms-faq-intro"><div class="eyebrow">09 / Frequently Asked Questions</div><h2 id="ms-faq-title">Common questions.<span class="accent">Clear answers.</span></h2><p>What to expect when planning, connecting and supporting Microsoft solutions.</p></div><div class="ms-faq-list">
+<article class="ms-faq-item active"><button type="button" class="ms-faq-question" aria-expanded="true" aria-controls="ms-faq-a1"><span class="ms-faq-number">01</span><strong>How long does a Microsoft implementation take?</strong><span class="ms-faq-toggle" aria-hidden="true">+</span></button><div class="ms-faq-answer" id="ms-faq-a1"><div class="ms-faq-answer-inner"><p>It depends on the systems involved, data readiness and workflow complexity. We define a practical scope and rollout plan before implementation.</p></div></div></article>
+<article class="ms-faq-item"><button type="button" class="ms-faq-question" aria-expanded="false" aria-controls="ms-faq-a2"><span class="ms-faq-number">02</span><strong>Can you help us choose Microsoft licences?</strong><span class="ms-faq-toggle" aria-hidden="true">+</span></button><div class="ms-faq-answer" id="ms-faq-a2"><div class="ms-faq-answer-inner"><p>We can review your users, requirements and existing subscriptions to help identify suitable options. Licence purchases and pricing are confirmed separately.</p></div></div></article>
+<article class="ms-faq-item"><button type="button" class="ms-faq-question" aria-expanded="false" aria-controls="ms-faq-a3"><span class="ms-faq-number">03</span><strong>Can you migrate our files and business data?</strong><span class="ms-faq-toggle" aria-hidden="true">+</span></button><div class="ms-faq-answer" id="ms-faq-a3"><div class="ms-faq-answer-inner"><p>We can scope migration from existing files, spreadsheets and systems, including mapping, testing and a controlled transition.</p></div></div></article>
+<article class="ms-faq-item"><button type="button" class="ms-faq-question" aria-expanded="false" aria-controls="ms-faq-a4"><span class="ms-faq-number">04</span><strong>Will Microsoft connect with our existing tools?</strong><span class="ms-faq-toggle" aria-hidden="true">+</span></button><div class="ms-faq-answer" id="ms-faq-a4"><div class="ms-faq-answer-inner"><p>Many systems can connect through native connectors, Power Automate or APIs. We assess compatibility and any integration limitations during discovery.</p></div></div></article>
+<article class="ms-faq-item"><button type="button" class="ms-faq-question" aria-expanded="false" aria-controls="ms-faq-a5"><span class="ms-faq-number">05</span><strong>Can Power Apps replace our spreadsheets?</strong><span class="ms-faq-toggle" aria-hidden="true">+</span></button><div class="ms-faq-answer" id="ms-faq-a5"><div class="ms-faq-answer-inner"><p>For suitable workflows, Power Apps can provide structured forms, permissions and connected data instead of manual spreadsheet processes.</p></div></div></article>
+<article class="ms-faq-item"><button type="button" class="ms-faq-question" aria-expanded="false" aria-controls="ms-faq-a6"><span class="ms-faq-number">06</span><strong>What happens after launch?</strong><span class="ms-faq-toggle" aria-hidden="true">+</span></button><div class="ms-faq-answer" id="ms-faq-a6"><div class="ms-faq-answer-inner"><p>We can provide handover, training, issue resolution and ongoing improvements based on the support arrangement agreed for your project.</p></div></div></article>
+</div></div></section>
+<section class="ms-contact" id="contact" aria-labelledby="ms-contact-title"><div class="shell ms-contact-layout"><div><div class="eyebrow">10 / Get Started</div><h2 id="ms-contact-title">Let's make Microsoft<span class="accent">work for your business.</span></h2><p class="ms-contact-lead">Tell us what you want to build, improve or connect. We'll help you find a practical way forward.</p><div class="ms-contact-benefits"><div class="ms-contact-benefit"><span>01</span>Understand your current systems</div><div class="ms-contact-benefit"><span>02</span>Identify the right Microsoft solution</div><div class="ms-contact-benefit"><span>03</span>Plan the next steps clearly</div></div></div>
+<div class="ms-contact-form-wrap"><form class="ms-contact-form" id="microsoft-contact-form"><div class="ms-form-field"><label for="ms-name">Full name</label><input id="ms-name" name="name" required autocomplete="name" placeholder="Your name"></div><div class="ms-form-field"><label for="ms-email">Work email</label><input id="ms-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"></div><div class="ms-form-field"><label for="ms-company">Company</label><input id="ms-company" name="company" autocomplete="organization" placeholder="Company name"></div><div class="ms-form-field"><label for="ms-need">What do you need?</label><select id="ms-need" name="service" required><option value="" selected disabled>Select a service</option><option>Microsoft 365</option><option>Power Apps</option><option>Power Automate</option><option>Power BI</option><option>Microsoft Azure</option><option>Not sure yet</option></select></div><div class="ms-form-field ms-form-full"><label for="ms-details">Project details</label><textarea id="ms-details" name="details" placeholder="Tell us about your goals or existing systems..."></textarea></div><button class="ms-submit" type="submit">Book a Free Consultation ↗</button><p class="ms-form-note">This form opens a pre-filled email in your mail app. No information is stored by this page.</p><p class="ms-form-status" id="ms-form-status" aria-live="polite"></p></form></div></div></section>
+</main><footer class="ms-footer"><div class="shell"><div class="ms-footer-grid"><div><a class="ms-footer-brand" href="index.html" aria-label="Media Clock home">Media Clock<span class="accent">.</span></a><p class="ms-footer-about">Bespoke mobile apps, web platforms and digital marketing for Australian businesses. Established in 2017.</p><div class="ms-footer-contact"><a href="tel:0390164442">03 9016 4442</a><a href="tel:0410576590">0410 576 590</a><a href="mailto:info@mediaclock.com.au">info@mediaclock.com.au</a></div></div><div><h3>Explore</h3><nav class="ms-footer-links" aria-label="Footer navigation"><a href="index.html#about">About us</a><a href="index.html#work">Our work</a><a href="index.html#process">Our process</a><a href="index.html#services">Services</a><a href="#contact">Get in touch</a></nav></div><div><h3>Services</h3><nav class="ms-footer-links" aria-label="Footer services"><a href="index.html#services">Mobile app development</a><a href="index.html#services">CRM implementation</a><a href="index.html#services">Custom software development</a><a href="index.html#services">Business automation</a><a href="index.html#services">Website design &amp; build</a><a href="index.html#services">Digital marketing</a></nav></div></div><div class="ms-footer-bottom"><span>© 2026 Media Clock. All rights reserved.</span><span>Designed with clarity. Built with purpose.</span></div></div></footer><script>
+(function(){
+const section=document.querySelector('.ms-services-refined');if(!section)return;
+const rows=[...section.querySelectorAll('[data-ms-service]')],panels=[...section.querySelectorAll('[data-ms-visual]')],visual=section.querySelector('.ms-refined-visual'),list=section.querySelector('.ms-refined-list');
+function activate(i){rows.forEach((row,n)=>{let on=n===i;row.classList.toggle('active',on);row.querySelector('button').setAttribute('aria-expanded',String(on));});panels.forEach((panel,n)=>{let on=n===i;panel.classList.toggle('active',on);panel.setAttribute('aria-hidden',String(!on));});requestAnimationFrame(syncHeight);}
+function syncHeight(){if(window.matchMedia('(max-width:900px)').matches){visual.style.height='';return;}visual.style.height=Math.ceil(list.getBoundingClientRect().height)+'px';}
+rows.forEach((row,i)=>{row.querySelector('button').addEventListener('click',()=>activate(i));row.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')activate(i);});});
+if('ResizeObserver' in window){new ResizeObserver(syncHeight).observe(list);}window.addEventListener('resize',syncHeight,{passive:true});syncHeight();
+})();
+</script><script>
+(function(){const section=document.querySelector('.business-solutions');if(!section)return;const rows=[...section.querySelectorAll('.business-row')];if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;rows.forEach(row=>row.classList.add('will-reveal'));const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}})},{threshold:.12});rows.forEach(row=>observer.observe(row));})();
+</script><script>
+(function(){const section=document.querySelector('.microsoft-process');if(!section)return;const steps=[...section.querySelectorAll('.process-step')],fill=section.querySelector('.process-track-fill');const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;let started=false;
+function paint(progress){const p=Math.max(0,Math.min(1,progress));const vertical=window.matchMedia('(max-width:700px)').matches;fill.style.width=vertical?'100%':(p*100)+'%';fill.style.height=vertical?(p*100)+'%':'100%';steps.forEach((step,i)=>step.classList.toggle('active',p>=i/(steps.length-1)-.005));}
+function start(){if(started)return;started=true;if(reduce){paint(1);return;}const duration=5200,begin=performance.now();function tick(now){const t=Math.min(1,(now-begin)/duration);paint(t*t*(3-2*t));if(t<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}
+if(!('IntersectionObserver' in window)){start();return;}const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){start();observer.disconnect();}},{threshold:.2});observer.observe(section);window.addEventListener('resize',()=>{if(started)paint(1);},{passive:true});})();
+</script><script>
+(function(){const section=document.querySelector('.ms-outcomes');if(!section)return;const rows=[...section.querySelectorAll('.ms-outcome')];if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;rows.forEach(row=>row.classList.add('will-reveal'));const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}})},{threshold:.12});rows.forEach(row=>observer.observe(row));})();
+</script><script>
+(function(){const section=document.querySelector('.ms-faq');if(!section)return;const items=[...section.querySelectorAll('.ms-faq-item')];function activate(index){items.forEach((item,i)=>{const on=i===index;item.classList.toggle('active',on);item.querySelector('button').setAttribute('aria-expanded',String(on));});}items.forEach((item,i)=>{item.querySelector('button').addEventListener('click',()=>activate(item.classList.contains('active')?-1:i));item.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')activate(i);});});})();
+(function(){const form=document.querySelector('#microsoft-contact-form');if(!form)return;form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const subject='Microsoft consultation enquiry - '+String(data.get('company')||data.get('name'));const body=['Name: '+data.get('name'),'Email: '+data.get('email'),'Company: '+(data.get('company')||'Not provided'),'Service: '+data.get('service'),'Details: '+(data.get('details')||'Not provided')].join('\n');document.querySelector('#ms-form-status').textContent='Opening your email app with your enquiry.';window.location.href='mailto:info@mediaclock.com.au?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});})();
+</script></body></html>
